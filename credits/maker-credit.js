@@ -1,16 +1,15 @@
 // Shared profile for all projects. Edit the byline, bio and links below.
 if (!customElements.get('maker-credit')) {
   const email = 'mitchel@at-alloy.nl'
+  const avatar = 'https://mvaneijgen.nl/credits/mitchel.jpg'
 
   customElements.define('maker-credit', class extends HTMLElement {
-    static get observedAttributes() { return ['avatar'] }
-
     constructor() {
       super()
       const root = this.attachShadow({ mode: 'open' })
       root.innerHTML = `
         <button type="button" class="byline" aria-haspopup="dialog">
-          <picture><img width="22" height="22" alt=""></picture> Built by <strong>@mvaneijgen</strong>
+          <picture><img src="${avatar}" width="22" height="22" alt=""></picture> Built by <strong>@mvaneijgen</strong>
         </button>
         <dialog aria-labelledby="maker-name" closedby="any">
           <article>
@@ -22,7 +21,7 @@ if (!customElements.get('maker-credit')) {
               </button>
             </form>
             <header>
-              <picture><img width="68" height="68" alt=""></picture>
+              <picture><img src="${avatar}" width="68" height="68" alt=""></picture>
               <div>
                 <h2 id="maker-name">Mitchel van Eijgen</h2>
                 <span>Graphic designer who loves technology</span>
@@ -53,7 +52,6 @@ if (!customElements.get('maker-credit')) {
           :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
           picture { flex: none; aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
           picture img { display: block; width: 100%; height: auto; }
-          :host([headshot]) img { transform: scale(2); transform-origin: 40% top; }
           .byline {
             display: inline-flex; align-items: center; gap: 4px; min-height: 36px;
             font: 400 13px/1.3 system-ui, sans-serif; white-space: nowrap;
@@ -99,14 +97,6 @@ if (!customElements.get('maker-credit')) {
         root.getElementById('reason').textContent = this.getAttribute('reason')
         dialog.showModal()
       })
-    }
-
-    attributeChangedCallback(name, previous, avatar) {
-      // Resolve relative URLs against the project page, including its deployment path.
-      for (const image of this.shadowRoot.querySelectorAll('img')) {
-        if (avatar) image.src = avatar
-        else image.removeAttribute('src')
-      }
     }
   })
 }
