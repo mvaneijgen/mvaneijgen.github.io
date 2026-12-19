@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mvaneijgen.nl/sitemap.xml
+Sitemap: https://mvaneijgen.nl/keyboard/sitemap.xml

@@ -1,15 +1,52 @@
 ---
 layout: default
-permalink: work/
+permalink: /work/
+title: Webtools en ontwerpprojecten
+description: Ontdek de webtools van Mitchel van Eijgen voor CSS, kleur, karton en meer. Probeer de tools gratis en bekijk zijn grafische en interactieve werk.
+share_image: /img/work-share.jpg
+share_alt: Webtools en ontwerpprojecten van Mitchel van Eijgen
 ---
-
-<div class="row work">
-	{% assign projects = site.work | sort: "date" | reverse %}
-	{% assign published = site.data.tools | concat: projects %}
-	{% for post in published %}
-	<a href="{{ post.url }}" class="thumb">
-		<img class="cover" src="/img/work/{{ post.title | slugify }}-thumb.jpg" alt="{{ post.title | escape }} | {{ post.excerpt | escape }}">
-		<img class="logo" src="/img/work/{{ post.title | slugify }}-logo.png" alt="{{ post.opdrachtgever }}">
-	</a>
-	{% endfor %}
-</div>
+<main>
+  <div class="work-intro">
+    <h1>Webtools en ontwerpprojecten</h1>
+    <p>Ik maak gereedschap voor mijn eigen werk en hobby’s. Kies een tool om hem in je browser te gebruiken.</p>
+  </div>
+  <div class="row work">
+    {% for post in site.data.tools %}
+      {% include work-card.html %}
+    {% endfor %}
+  </div>
+  <h2 class="work-intro">Ontwerpprojecten</h2>
+  <div class="row work">
+    {% assign projects = site.work | sort: "date" | reverse %}
+    {% for post in projects %}
+      {% include work-card.html %}
+    {% endfor %}
+  </div>
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "{{ site.url }}/work/",
+  "url": "{{ site.url }}/work/",
+  "name": {{ page.title | jsonify }},
+  "inLanguage": "nl",
+  "author": {"@type": "Person", "name": {{ site.name | jsonify }}, "url": "{{ site.url }}/"},
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "Webtools",
+    "numberOfItems": {{ site.data.tools | size }},
+    "itemListElement": [
+      {% for tool in site.data.tools %}
+      {"@type": "ListItem", "position": {{ forloop.index }}, "item": {
+        "@type": "WebApplication", "@id": "{{ tool.url }}#app", "name": {{ tool.title | jsonify }},
+        "url": {{ tool.url | jsonify }}, "description": {{ tool.excerpt | jsonify }},
+        "applicationCategory": {{ tool.category | jsonify }}, "inLanguage": {{ tool.lang | jsonify }},
+        "image": {{ tool.url | append: tool.image | jsonify }}
+      }}{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+}
+</script>

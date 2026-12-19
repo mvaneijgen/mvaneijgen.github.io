@@ -1,0 +1,170 @@
+"""Audit the Work catalog and published HTML. No browser or JavaScript required."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import subprocess
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = 'https://mvaneijgen.nl/'
+WORK = SITE + 'work/'
+BUILDS = {'clip-path': 'dist/client', 'colors': '.output/public', 'dungeon54': 'dist-public',
+          'launcher': 'public', 'longboardsetup': 'docs', 'mijn-tic-en-ik': '.output/public'}
+
+
+class Page(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.tags, self.anchors, self.schemas = {}, [], []
+        self.h1 = 0
+        self.schema = self.title = False
+        self.feed(source.decode())
+        self.close()
+
+    def handle_starttag(self, name, attrs):
+        a = dict(attrs)
+        if name == 'title' and 'title' not in self.tags:
+            self.title = True
+        elif name == 'html':
+            self.tags['lang'] = a.get('lang')
+        elif name == 'h1':
+            self.h1 += 1
+        elif name == 'a':
+            self.anchors.append((a.get('id'), a.get('href')))
+        elif name == 'script':
+            self.schema = a.get('type') == 'application/ld+json'
+        elif name == 'link' and a.get('rel') == 'canonical':
+            assert 'canonical' not in self.tags, 'duplicate canonical'
+            self.tags['canonical'] = a['href']
+        elif name == 'meta':
+            key = a.get('name') or a.get('property', '')
+            if key.startswith(('og:', 'twitter:')) or key in ('description', 'robots'):
+                assert key not in self.tags, f'duplicate {key}'
+                self.tags[key] = a['content']
+
+    def handle_endtag(self, name):
+        if name == 'title':
+            self.title = False
+        if name == 'script':
+            self.schema = False
+
+    def handle_data(self, data):
+        if self.title:
+            self.tags['title'] = data.strip()
+        if self.schema:
+            self.schemas.append(json.loads(data))
+
+
+def asset(url, folder, relative, mime):
+    if not args.live:
+        return (folder / relative).read_bytes()
+    # Restrict the release checker to the portfolio and its HTTPS subdomains.
+    host = urlsplit(url)
+    assert host.scheme == 'https' and (host.netloc == 'mvaneijgen.nl' or host.netloc.endswith('.mvaneijgen.nl')), url
+    result = subprocess.check_output(['curl', '-fsS', '--max-time', '25', '--retry', '2',
+                                      '-A', 'WhatsApp/2.24.20.89', '-w', '\n%{http_code} %{content_type}', url])
+    data, status = result.rsplit(b'\n', 1)
+    assert status.decode().split(';')[0] in ['200 ' + kind for kind in mime.split('|')], (url, status)
+    return data
+
+
+def check_page(url, folder, file):
+    data = asset(url, folder, file, 'text/html')
+    page = Page(data)
+    t = page.tags
+    assert t['canonical'] == t['og:url'] == url, url
+    assert t['title'] and t['lang'] and t['description'] and 'noindex' not in t['robots'], url
+    assert t['og:site_name'] and t['og:locale'], url
+    assert b'og:image' in data[:8192] and t['og:image'].startswith('https://'), url
+    assert t['twitter:card'] == 'summary_large_image' and t['og:type'] == 'website', url
+    assert (t['og:image:width'], t['og:image:height']) == ('1200', '630'), url
+    for name in ('title', 'description', 'image', 'image:alt'):
+        assert t['og:' + name] and t['og:' + name] == t['twitter:' + name], (url, name)
+    return page
+
+
+def check_image(page, base, folder):
+    image = page.tags['og:image']
+    assert image.startswith(base), image
+    mime = page.tags['og:image:type']
+    data = asset(image, folder, image[len(base):], mime)
+    assert len(data) < 300000, image
+    if mime == 'image/png':
+        assert data.startswith(b'\x89PNG\r\n\x1a\n') and data[16:24] == bytes.fromhex('000004b000000276'), image
+    else:
+        assert mime == 'image/jpeg' and data.startswith(b'\xff\xd8'), image
+        # Read the baseline or progressive JPEG frame dimensions.
+        pos = 2
+        while data[pos:pos+2] not in (b'\xff\xc0', b'\xff\xc2'):
+            assert pos < len(data) and data[pos] == 255, image
+            pos += 2 + int.from_bytes(data[pos+2:pos+4], 'big')
+        assert data[pos+5:pos+9] == bytes.fromhex('027604b0'), image
+
+
+def check_tool(tool):
+    key, base = tool['id'], tool['url']
+    folder = ROOT.parent / key / BUILDS.get(key, '')
+    xml = asset(base + 'sitemap.xml', folder, 'sitemap.xml', 'application/xml|text/xml')
+    urls = [e.text for e in ElementTree.fromstring(xml).findall('.//{*}loc')]
+    assert base in urls and len(set(urls)) == len(urls), key
+    if urlsplit(base).path == '/':
+        robots = asset(base + 'robots.txt', folder, 'robots.txt', 'text/plain')
+        assert (base + 'sitemap.xml').encode() in robots, key
+    images = set()
+    games = 0
+    for url in urls:
+        assert url.startswith(base) and url.endswith('/') and '..' not in url, url
+        page = check_page(url, folder, url[len(base):] + 'index.html')
+        if page.tags['og:image'] not in images:
+            check_image(page, base, folder)
+            images.add(page.tags['og:image'])
+        if url == base:
+            assert page.h1 == 1 and len(page.schemas) == 1, key
+            schema = page.schemas[0]
+            assert schema['@type'] == 'WebApplication' and schema['@id'] == base + '#app', key
+            assert schema['name'] == tool['title'] and schema['description'] == tool['description'], key
+            assert schema['isPartOf']['@id'] == WORK and schema['inLanguage'] == tool['lang'], key
+            assert schema['image'] == page.tags['og:image'] == urljoin(base, tool['image']), key
+            hrefs = {href for _, href in page.anchors}
+            assert WORK + '#' + key in hrefs, key
+            assert all(tools[other]['url'] in hrefs for other in tool['related']), key
+        elif key == 'dungeon54' and url != base + 'card-tables/':
+            game, = page.schemas
+            assert 'VideoGame' in game['@type'] and game['url'] == url and game['image'] == page.tags['og:image'], url
+            games += 1
+    print(key, len(urls), 'pages,', len(images), 'images,', games, 'games')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--live', action='store_true', help='Fetch deployed files instead of local build output')
+    parser.add_argument('--site', type=Path, help='Also verify a local Jekyll output directory')
+    parser.add_argument('ids', nargs='*', help='Tool IDs. Defaults to all tools.')
+    args = parser.parse_args()
+    catalog = json.loads(subprocess.check_output([
+        'ruby', '-ryaml', '-rjson', '-rdate', '-e',
+        'puts JSON.generate(YAML.safe_load_file(ARGV[0], permitted_classes: [Time, Date]))',
+        str(ROOT / '_data/tools.yml')]))
+    tools = {t['id']: t for t in catalog}
+    assert len(tools) == len(catalog) == len({t['url'] for t in catalog})
+    if args.live or args.site:
+        work = check_page(WORK, args.site, 'work/index.html')
+        home = check_page(SITE, args.site, 'index.html')
+        for page in [work, home]:
+            check_image(page, SITE, args.site)
+            assert page.h1 == 1
+        entries = json.loads(asset(WORK + 'catalog.json', args.site, 'work/catalog.json', 'application/json'))
+        assert entries == catalog, 'Work catalog does not match the YAML source'
+        listing, = work.schemas
+        assert listing['@type'] == 'CollectionPage' and listing['@id'] == WORK
+        assert [e['item']['url'] for e in listing['mainEntity']['itemListElement']] == [t['url'] for t in catalog]
+        assert all((t['id'], t['url']) in work.anchors for t in catalog)
+        sitemap = asset(SITE + 'sitemap.xml', args.site, 'sitemap.xml', 'application/xml|text/xml')
+        assert WORK in [e.text for e in ElementTree.fromstring(sitemap).findall('.//{*}loc')]
+        assert (SITE + 'sitemap.xml').encode() in asset(SITE + 'robots.txt', args.site, 'robots.txt', 'text/plain')
+        print('Portfolio, Work and catalog OK')
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(check_tool, [tools[k] for k in args.ids] if args.ids else catalog))

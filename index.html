@@ -11,13 +11,10 @@ layout: default
 <div class="row work">
 	{% assign published = site.data.tools | concat: site.work | sort: "date" | reverse %}
 	{% for post in published limit: 6 %}
-	<a href="{{ post.url }}" class="thumb">
-		<img class="cover" src="/img/work/{{ post.title | slugify }}-thumb.jpg" alt="{{ post.title | escape }} | {{ post.excerpt | escape }}">
-		<img class="logo" src="/img/work/{{ post.title | slugify }}-logo.png" alt="{{ post.opdrachtgever }}">
-	</a>
-	{% endfor %}
+  {% include work-card.html %}
+  {% endfor %}
 </div>
-
+<a class="work-link" href="/work/">Alle webtools en ontwerpprojecten</a>
 <div class="row me" id="me" style="background-image: url(img/cover-line.svg);">
 	<img src="img/team/{{ site.name | slugify }}.jpg" alt="" class="clip"/>
 </div>

@@ -1,12 +1,30 @@
-<meta property="og:title" content="{{ site.title }} | {{ site.tagline }}">
-<meta property="og:url" content="http:{{ site.baseurl }}">
-<meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:description" content="{{ site.description }}">
-<meta property="og:image" content="http:{% if page.image %}{{ page.image | prepend: site.url }}{% else %}{{ site.default_image | prepend: site.url }}{% endif %}">
-<!-- <meta property="og:image:width" content="1200"> -->
-<!-- <meta property="og:image:height" content="630"> -->
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content="@{{ site.twitter_username }}" />
-<meta name="twitter:title" content="{{ site.title }}" />
-<meta name="twitter:description" content="{{ site.description }}" />
-<meta name="twitter:image" content="http:{% if page.image %}{{ page.image | prepend: site.url }}{% else %}{{ site.default_image | prepend: site.url }}{% endif %}" />
+{% assign canonical = page.url | prepend: site.url %}
+{% assign label = page.title | default: page.name | remove: '.html' | replace: '-', ' ' %}
+{% capture title %}{% if page.url == '/' %}{{ site.name }} · Grafisch ontwerp en webontwikkeling{% else %}{{ label | strip | escape }} · {{ site.name }}{% endif %}{% endcapture %}
+{% assign summary = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | strip | truncate: 160 | escape %}
+{% assign image = page.share_image | default: site.default_image | prepend: site.url %}
+{% assign image_alt = page.share_alt | default: 'Mitchel van Eijgen, grafisch ontwerper en webontwikkelaar' %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ summary }}">
+  <meta name="author" content="{{ site.name }}">
+  {% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% else %}
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="{{ canonical | escape }}">
+  {% endif %}
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:locale" content="{% if page.lang == 'en' %}en_GB{% else %}nl_NL{% endif %}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ summary }}">
+  <meta property="og:url" content="{{ canonical | escape }}">
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ image_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@{{ site.twitter_username }}">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ summary }}">
+  <meta name="twitter:image" content="{{ image }}">
+  <meta name="twitter:image:alt" content="{{ image_alt | escape }}">

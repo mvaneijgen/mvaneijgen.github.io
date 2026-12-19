@@ -1,0 +1,27 @@
+name: Check public Work catalog
+on:
+  workflow_dispatch:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Verify live HTML, structured data and preview artwork after Pages publishes
+        run: |
+          for attempt in 1 2 3; do
+            python3 _checks/seo.py --live && exit 0
+            sleep 20
+          done
+          exit 1

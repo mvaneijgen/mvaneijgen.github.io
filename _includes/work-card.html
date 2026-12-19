@@ -1,0 +1,6 @@
+{% assign slug = post.title | slugify %}
+<a href="{{ post.url | escape }}" class="thumb"{% if post.related %} id="{{ post.id }}"{% endif %}>
+  <img class="work-art" src="/img/work/{{ slug }}-thumb.jpg" alt="" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
+  <img class="logo" src="/img/work/{{ slug }}-logo.png" alt="{{ post.title | escape }}" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
+  {% if post.related %}<span class="caption">{{ post.excerpt | escape }}</span>{% endif %}
+</a>

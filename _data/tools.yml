@@ -2,35 +2,138 @@
   date: 2026-12-19T09:03:56+01:00
   url: https://filters.mvaneijgen.nl/
   excerpt: Ontwerp en animeer filters voor tekst en beeld met SVG en PixiJS
+  id: filters
+  lang: en
+  category: DesignApplication
+  image: share.jpg
+  related: [clip-path, colors]
+  description: "Create SVG and PixiJS filters for text and images, animate them with GSAP and copy the code."
+  example: "Select Halftone, choose Shadow and change the dot spacing. Try Pulse to animate the shadow, then use Get code."
+  question: "Which renderer should I use?"
+  answer: "Choose SVG for live HTML and pseudo-elements. Choose PixiJS to apply a WebGL shader to a snapshot of the element."
+
 - title: Clip / Path
   date: 2025-12-05T12:16:09+01:00
   url: https://clip-path.mvaneijgen.nl/
   excerpt: Teken een vorm en kopieer de CSS voor clip-path
+  id: clip-path
+  lang: en
+  category: DesignApplication
+  image: share.jpg
+  related: [filters, colors]
+  description: "Draw a CSS clip-path by moving points on a polygon, circle or ellipse."
+  example: "Choose a star, drag a point inward and copy the CSS. For an animation, add a morph step, move the points and export the keyframes."
+  question: "Can I edit an existing shape?"
+  answer: "Paste its CSS into Edit path. Select a handle and press an arrow key for a small adjustment. Hold Shift to move farther."
+
 - title: 4096 Colors
   date: 2020-04-25T14:19:40+02:00
   url: https://colors.mvaneijgen.nl/
   excerpt: Maak een kleurenpalet met korte hexadecimale kleurcodes
+  id: colors
+  lang: en
+  category: DesignApplication
+  image: share.jpg
+  related: [filters, clip-path]
+  description: "Browse short CSS hex colors and build a six-color palette."
+  example: "Open Palette and pick #0ba for one swatch. Leave it locked and press Space to generate five new colors. Copy CSS gives you all six custom properties."
+  question: "Why are there 4,096 colors?"
+  answer: "Each of three digits has 16 choices. CSS repeats each digit, so #0ba and #00bbaa give exactly the same teal."
+
 - title: Foldform
   date: 2026-12-18T10:09:17+01:00
   url: https://foldform.mvaneijgen.nl/
   excerpt: Ontwerp een kartonnen doos op maat en print de uitslag
+  id: foldform
+  lang: en
+  category: DesignApplication
+  image: share.jpg
+  related: [longboardsetup, keyboard]
+  description: "Make a printable template for a one-piece cardboard box with double walls."
+  example: "Measure the object and add a little clearance. Enter the inside dimensions and board thickness, then check the folded preview before printing."
+  question: "How do I keep the printout to scale?"
+  answer: "Print at 100% and measure the 50 mm scale line with a ruler. If it comes out shorter, turn off fit to page."
+
 - title: Text
   date: 2026-12-19T11:07:44+01:00
   url: https://text.mvaneijgen.nl/
   excerpt: Maak aantekeningen en reken terwijl je typt
+  id: text
+  lang: en
+  category: UtilitiesApplication
+  image: share-1.png
+  related: [launcher, keyboard]
+  description: "Use this scratchpad for inline calculations, code formatting and quick notes."
+  example: "Type €100 + 21% on its own line. Click €121.00 to copy the answer. To format JSON, select it and choose Pretty-print JSON."
+  question: "Will my notes be here tomorrow?"
+  answer: "The app works offline after installation, but it never saves notes. Copy anything you need before reloading or leaving."
+
 - title: Launcher
   date: 2026-12-19T11:11:43+01:00
   url: https://launcher.mvaneijgen.nl/
   excerpt: Probeer een webapp met snelkoppelingen en klantenkaarten voor de iPhone
+  id: launcher
+  lang: en
+  category: UtilitiesApplication
+  image: share-v1.jpg
+  related: [text, keyboard]
+  description: "Try an iPhone web launcher with example shortcuts, web links and loyalty cards."
+  example: "Open the demo and select the coffee card to see its sample code. Use Reset to restore the starting layout."
+  question: "Does the demo run my personal shortcuts?"
+  answer: "No. The demo shows sample destinations as text. It has no connection to your shortcuts or personal cards."
+
 - title: Handwired Keyboards
   date: 2026-12-18T20:20:25+01:00
   url: https://mvaneijgen.nl/keyboard/
   excerpt: Bekijk zelfgebouwde toetsenborden en genereer toetscombinaties voor QMK
+  id: keyboard
+  lang: en
+  category: DeveloperApplication
+  image: share.jpg
+  related: [text, foldform]
+  description: "Explore handwired mechanical keyboards, see the wiring and generate QMK combo definitions."
+  example: "Choose a board to read its build notes. In the generator, combine J and K to send Escape, then copy the generated code into your QMK keymap."
+  question: "Can I use a custom keycode?"
+  answer: "The generator accepts basic QMK keycodes and their aliases. Add custom keycodes or advanced expressions in your firmware."
+
 - title: The Game Shelf
   date: 2026-12-18T10:11:59+01:00
   url: https://dungeon54.mvaneijgen.nl/
   excerpt: Speel kaartspellen en los dagelijkse puzzels op in je browser
+  id: dungeon54
+  lang: en
+  category: GameApplication
+  image: share/shelf.jpg
+  related: [colors, text]
+  description: "Play free solo card games and daily logic puzzles in your browser."
+  example: "Search for Garden Sweeper and follow the weed clues to join the flower beds. For a card game, try Dungeon 54 and clear one four-card room at a time."
+  question: "How do I share a game?"
+  answer: "Open a game and copy its address. Each game has its own link so friends can start a fresh game."
+
 - title: Mijn tic & ik
   date: 2019-05-17T16:56:52+02:00
   url: https://mijn-tic-en-ik.mvaneijgen.nl/
   excerpt: Ontdek gewoontes van anderen en deel je eigen rituelen anoniem
+  id: mijn-tic-en-ik
+  lang: nl
+  category: LifestyleApplication
+  image: share.jpg
+  related: [dungeon54, text]
+  description: "Lees over de gewoontes en rituelen van anderen of deel anoniem iets wat je zelf vaak doet."
+  example: "Open Alle tics en zoek op een woord zoals trap. Kies Dit doe ik ook! om een gewoonte terug te vinden bij Mijn tics."
+  question: "Hoe lang blijft mijn lijstje bewaard?"
+  answer: "Mijn tics blijft alleen tijdens dit bezoek beschikbaar. Zodra je de pagina herlaadt of sluit, verdwijnt je lijstje."
+
+- title: Longboard Setup
+  date: 2026-12-19T11:36:33+01:00
+  url: https://longboardsetup.mvaneijgen.nl/
+  excerpt: Kies een deck, trucks en wielen en deel je longboard met andere skaters
+  id: longboardsetup
+  lang: en
+  category: LifestyleApplication
+  image: social.jpg
+  related: [foldform, keyboard]
+  description: "Build a longboard setup from decks, trucks and wheels and share it with another rider."
+  example: "Choose a deck, add trucks and wheels, then name your setup. Copy the share link to ask a friend for feedback."
+  question: "What if my bearings are missing?"
+  answer: "Add a custom part and enter the name yourself. Check the dimensions with the manufacturer before buying parts."

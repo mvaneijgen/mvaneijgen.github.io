@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html>
-
 {% include head.html %}
 
 <body class="{{ page.layout }} {{ page.path | remove: ".html" }}">
@@ -22,6 +19,32 @@
     </nav>
     {% endif %}
   </div><!-- /perspective -->
+  {% if page.url == '/work/' or page.url == '/' %}
+  {% if site.perspective %}
+  <script>
+    const menuButton = document.getElementById('showMenu')
+    const panel = document.getElementById('perspective')
+    let closing
+    function setMenu(open) {
+      clearTimeout(closing)
+      menuButton.setAttribute('aria-expanded', String(open))
+      if (open) panel.classList.add('modalview')
+      panel.classList.toggle('animate', open)
+      if (!open) closing = setTimeout(() => panel.classList.remove('modalview'), 800)
+    }
+    document.addEventListener('click', event => {
+      if (menuButton.contains(event.target)) setMenu(!panel.classList.contains('animate'))
+      else if (panel.classList.contains('animate')) setMenu(false)
+    })
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && panel.classList.contains('animate')) {
+        setMenu(false)
+        menuButton.focus()
+      }
+    })
+  </script>
+  {% endif %}
+  {% else %}
   <script type="text/javascript" src="https://code.jquery.com/jquery-2.2.0.min.js"></script>
   
   {% if site.perspective == true %}
@@ -91,6 +114,7 @@
   });
   </script>
 
+  {% endif %}
 </body>
 
 </html>

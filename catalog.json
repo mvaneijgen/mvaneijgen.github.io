@@ -1,0 +1,4 @@
+---
+permalink: /work/catalog.json
+---
+{{ site.data.tools | jsonify }}
