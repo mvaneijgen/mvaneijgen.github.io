@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;700&amp;display=swap">
   {% endif %}
   {% if page.layout == 'tool-project' or page.layout == 'project' or page.layout == 'post' %}
-  <link rel="stylesheet" href="/tool-project.css">
+  <link rel="stylesheet" href="/tool-project.css?v={{ site.github.build_revision | default: 'c66f2e8' }}">
   {% endif %}
   {% include icons.html %}
 </head>
