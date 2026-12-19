@@ -1,0 +1,39 @@
+.case { color: #173c40; font: 400 18px/1.65 system-ui, sans-serif; }
+.case-intro, .case-story, .case-credit, .case :is(p, a, code, span) { font-weight: 400; }
+.case-header a:focus-visible, .case-story a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.case-header {
+  display: grid; grid-template-columns: 2fr 3fr; align-items: center;
+  gap: clamp(32px, 5vw, 90px); padding: clamp(46px, 7vw, 120px) 6%;
+  background: linear-gradient(125deg,#03484c 0%,#057872 50%,#0cc6b3 100%); color: white;
+}
+.case-intro { max-width: 32rem; }
+.case-back { color: white; font-size: 15px; }
+.case-back:hover, .case-open:hover { text-decoration: underline; text-underline-offset: 4px; }
+.case-intro h1 {
+  margin: 32px 0 15px; letter-spacing: -.05em; text-transform: none;
+  font: 700 clamp(38px, 5.2vw, 88px)/1.04 system-ui, sans-serif;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.case-intro p { font-size: clamp(18px, 1.65vw, 26px); line-height: 1.45; text-wrap: pretty; }
+.case .case-open {
+  display: inline-block; padding: 13px 22px; background: white; color: #053e41;
+  font-size: 16px; font-weight: 650; border-radius: 32px;
+}
+.case-open span { margin-left: 6px; }
+.case .case-open:focus-visible { outline-color: white; }
+.case-screen { display: block; color: white; cursor: zoom-in; }
+.case-screen img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 14px 40px #00232655; }
+.case-story { width: min(88%, 680px); margin: clamp(42px, 6vw, 84px) auto; }
+.case-credit { margin-bottom: 20px; color: #246869; font-size: 15px; }
+.case-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.case-story p:first-of-type { font-size: clamp(21px, 2vw, 27px); line-height: 1.45; letter-spacing: -.02em; }
+.case h2 { margin: 42px 0 12px; text-align: left; letter-spacing: -.025em; font: 700 28px/1.2 system-ui, sans-serif; text-transform: none; }
+.case-story code { font-size: .9em; background: #e3f6f3; padding: 2px 4px; overflow-wrap: anywhere; }
+.case-related h2 { text-align: center; margin: 0 0 26px; }
+.case .tool-launch { font-weight: 600; }
+.case .caption { font-weight: 500; }
+@media (max-width: 960px) {
+  .case-header { grid-template-columns: 1fr; padding: 28px 6% 40px; }
+  .case-intro h1 { margin-top: 20px; }
+  .case-intro p { margin-bottom: 20px; }
+}

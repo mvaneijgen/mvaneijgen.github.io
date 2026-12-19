@@ -11,6 +11,7 @@ catalog = json.loads(subprocess.check_output([
     'puts JSON.generate(YAML.safe_load_file(ARGV[0], permitted_classes: [Time, Date]))',
     str(root / '_data/tools.yml')]))
 pages = {tool['id']: tool['url'] for tool in catalog}
+pages.update({'work/' + tool['id']: 'https://mvaneijgen.nl/work/' + tool['id'] + '/' for tool in catalog})
 pages.update(home='https://mvaneijgen.nl/', work='https://mvaneijgen.nl/work/')
 print('Page                 SEO  Perf   LCP ms     CLS  TBT ms   Review', flush=True)
 failed = []

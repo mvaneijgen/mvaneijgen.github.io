@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{% assign tool = site.data.tools | where: 'id', page.slug | first %}
+{% assign slug = tool.title | slugify %}
+<main class="case">
+  <header class="case-header">
+    <div class="case-intro">
+      <a class="case-back" href="/work/#{{ tool.id }}"><span aria-hidden="true">←</span> Alle projecten</a>
+      <h1>{{ tool.title | escape }}</h1>
+      <p>{{ tool.excerpt | escape }}</p>
+      <a class="case-open" href="{{ tool.url | escape }}">Open {{ tool.title | escape }} <span aria-hidden="true">↗</span></a>
+    </div>
+    <a class="case-screen" href="/img/work/{{ slug }}-thumb.jpg" aria-label="Vergroot schermafbeelding van {{ tool.title | escape }}">
+      <img src="/img/work/{{ slug }}-thumb.jpg" width="1200" height="675" fetchpriority="high" alt="{{ page.screen_alt | escape }}">
+    </a>
+  </header>
+  <article class="case-story">
+    <div class="case-credit"><a href="/">Mitchel van Eijgen</a> · {{ tool.date | date: "%Y" }}</div>
+    {{ content }}
+  </article>
+  {% if tool.related.size > 0 %}
+  <nav class="case-related" aria-label="Gerelateerde projecten">
+    <h2>Meer projecten</h2>
+    <div class="row work">
+      {% for id in tool.related %}
+        {% assign post = site.data.tools | where: 'id', id | first %}
+        {% include work-card.html %}
+      {% endfor %}
+    </div>
+  </nav>
+  {% endif %}
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": "{{ site.url }}{{ page.url }}",
+  "url": "{{ site.url }}{{ page.url }}",
+  "name": {{ tool.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "inLanguage": "nl",
+  "image": {{ page.share_image | prepend: site.url | jsonify }},
+  "author": {"@type": "Person", "name": {{ site.name | jsonify }}, "url": "{{ site.url }}/"},
+  "isPartOf": {"@type": "CollectionPage", "@id": "{{ site.url }}/work/"},
+  "about": {
+    "@type": "WebApplication", "@id": "{{ tool.url }}#app",
+    "name": {{ tool.title | jsonify }}, "url": {{ tool.url | jsonify }},
+    "inLanguage": {{ tool.lang | jsonify }}, "applicationCategory": {{ tool.category | jsonify }}
+  }
+}
+</script>

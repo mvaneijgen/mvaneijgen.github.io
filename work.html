@@ -35,19 +35,15 @@ share_alt: Webtools en ontwerpprojecten van Mitchel van Eijgen
     {% for post in projects %}
       {"@type": "ListItem", "position": {{ forloop.index }}, "item": {
         "name": {{ post.title | jsonify }},
-        {% if post.related %}
-        "@type": "WebApplication",
-        "@id": "{{ post.url }}#app",
-        "url": {{ post.url | jsonify }},
-        "description": {{ post.excerpt | jsonify }},
-        "applicationCategory": {{ post.category | jsonify }},
-        "inLanguage": {{ post.lang | jsonify }},
-        "image": {{ post.url | append: post.image | jsonify }}
-        {% else %}
         "@type": "CreativeWork",
+        {% if post.related %}
+        "url": "{{ site.url }}/work/{{ post.id }}/",
+        "description": {{ post.excerpt | jsonify }},
+        "about": {"@type": "WebApplication", "@id": "{{ post.url }}#app", "url": {{ post.url | jsonify }}},
+        {% else %}
         "url": {{ site.url | append: post.url | jsonify }},
-        "image": "{{ site.url }}/img/work/{{ post.title | slugify }}-thumb.jpg"
         {% endif %}
+        "image": "{{ site.url }}/img/work/{{ post.title | slugify }}-thumb.jpg"
       }}{% unless forloop.last %},{% endunless %}
     {% endfor %}
     ]

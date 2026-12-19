@@ -10,6 +10,13 @@ tools = YAML.safe_load_file(File.join(__dir__, '../_data/tools.yml'), permitted_
 by_id = tools.to_h { |t| [t.fetch('id'), t] }
 abort 'Duplicate tool ID or URL' unless [by_id.size, tools.map { |t| t['url'] }.uniq.size].all? { |n| n == tools.size }
 
+# Require one story per catalog entry before writing any generated app files.
+stories = Dir.glob(File.join(__dir__, '../_tool_projects/*.md')).map { |file| File.basename(file, '.md') }
+missing = by_id.keys - stories
+extra = stories - by_id.keys
+abort "Missing _tool_projects pages: #{missing.join(', ')}" unless missing.empty?
+abort "Unknown _tool_projects pages: #{extra.join(', ')}" unless extra.empty?
+
 # Each app ships a local copy. No network request or sibling checkout needed to build.
 templates = {
   'clip-path' => 'src/components/tool.vue',

@@ -6,9 +6,10 @@
   <base href="{{ site.baseurl }}">
   {% include meta.html %}
   <link rel="stylesheet" href="/css/style.css">
-  {% if page.url == '/work/' or page.url == '/' %}
+  {% if page.url == '/work/' or page.url == '/' or page.layout == 'tool-project' %}
   <link rel="stylesheet" href="/work-grid.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;700&amp;display=swap">
   {% endif %}
+  {% if page.layout == 'tool-project' %}<link rel="stylesheet" href="/tool-project.css">{% endif %}
   {% include icons.html %}
 </head>

@@ -21,7 +21,10 @@ class Page(HTMLParser):
         super().__init__()
         self.tags, self.anchors, self.schemas = {}, [], []
         self.h1 = self.grids = 0
-        self.cards = []
+        self.cards, self.launches, self.tiles = [], [], []
+        self.screen = None
+        self.story = False
+        self.paragraphs = 0
         self.schema = self.title = False
         self.feed(source.decode())
         self.close()
@@ -36,7 +39,17 @@ class Page(HTMLParser):
             self.h1 += 1
         elif name == 'div' and 'work' in a.get('class', '').split():
             self.grids += 1
+        elif name == 'div' and 'tool-tile' in a.get('class', '').split():
+            self.tiles.append(a['id'])
+        elif name == 'article' and 'case-story' in a.get('class', '').split():
+            self.story = True
+        elif name == 'p' and self.story:
+            self.paragraphs += 1
+        elif name == 'img' and a.get('fetchpriority') == 'high' and a.get('src', '').startswith('/img/work/'):
+            self.screen = a
         elif name == 'a':
+            if 'tool-launch' in a.get('class', '').split():
+                self.launches.append(a['href'])
             if 'thumb' in a.get('class', '').split():
                 self.cards.append(urljoin(SITE, a['href']))
             self.anchors.append((a.get('id'), a.get('href')))
@@ -52,6 +65,8 @@ class Page(HTMLParser):
                 self.tags[key] = a['content']
 
     def handle_endtag(self, name):
+        if name == 'article':
+            self.story = False
         if name == 'title':
             self.title = False
         if name == 'script':
@@ -108,6 +123,32 @@ def check_image(page, base, folder):
             assert pos < len(data) and data[pos] == 255, image
             pos += 2 + int.from_bytes(data[pos+2:pos+4], 'big')
         assert data[pos+5:pos+9] == bytes.fromhex('027604b0'), image
+
+
+def project_url(key):
+    return WORK + key + '/'
+
+
+def check_project(tool):
+    key = tool['id']
+    url = project_url(key)
+    page = check_page(url, args.site, f'work/{key}/index.html')
+    check_image(page, SITE, args.site)
+    assert page.h1 == 1 and page.tags['lang'] == 'nl' and page.paragraphs, key
+    assert page.tags['og:image'].startswith(SITE + 'img/work/' + key + '-case-'), key
+    schema, = page.schemas
+    assert schema['@type'] == 'CreativeWork' and schema['@id'] == schema['url'] == url, key
+    assert schema['name'] == tool['title'] and schema['image'] == page.tags['og:image'], key
+    assert schema['description'] == page.tags['description'] and schema['isPartOf']['@id'] == WORK, key
+    assert schema['about']['@id'] == tool['url'] + '#app' and schema['about']['url'] == tool['url'], key
+    hrefs = {href for _, href in page.anchors}
+    assert tool['url'] in hrefs and '/work/#' + key in hrefs, key
+    assert page.cards == [project_url(other) for other in tool['related']], key
+    assert page.launches == [tools[other]['url'] for other in tool['related']], key
+    assert page.screen and page.screen['alt'] and page.screen['src'] in hrefs, key
+    path = page.screen['src'].lstrip('/')
+    assert asset(SITE + path, args.site, path, 'image/jpeg').startswith(b'\xff\xd8'), key
+    return page.tags
 
 
 def check_tool(tool):
@@ -170,8 +211,19 @@ if __name__ == '__main__':
         assert work.grids == 1 and home.cards == work.cards[:6], 'Work and homepage grids disagree'
         assert listing['mainEntity']['numberOfItems'] == len(set(work.cards)) == len(work.cards)
         assert [e['item']['url'] for e in items] == work.cards, 'Work schema differs from grid'
-        assert {e['item']['url'] for e in items if e['item']['@type'] == 'WebApplication'} == {t['url'] for t in catalog}
-        assert all((t['id'], t['url']) in work.anchors for t in catalog)
+        cases = {project_url(key): key for key in tools}
+        assert set(cases) <= set(work.cards), 'Missing tool project'
+        for page in [work, home]:
+            assert page.tiles == [cases[url] for url in page.cards if url in cases]
+            assert page.launches == [tools[key]['url'] for key in page.tiles]
+        for entry in items:
+            item = entry['item']
+            if item['url'] in cases:
+                assert item['about']['url'] == tools[cases[item['url']]]['url']
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            previews = list(pool.map(check_project, catalog))
+        for field in ['title', 'description', 'og:image']:
+            assert len({tags[field] for tags in previews}) == len(catalog), f'Duplicate project {field}'
         sitemap = asset(SITE + 'sitemap.xml', args.site, 'sitemap.xml', 'application/xml|text/xml')
         urls = {e.text for e in ElementTree.fromstring(sitemap).findall('.//{*}loc')}
         assert WORK in urls
@@ -188,6 +240,6 @@ if __name__ == '__main__':
             print('::warning::Cached robots.txt lacks sitemap references. Checking a fresh response.')
             robots = asset(SITE + 'robots.txt?check=work', None, '', 'text/plain')
         assert all(item.encode() in robots for item in expected), 'Missing sitemap reference in robots.txt'
-        print('Portfolio, Work and catalog OK')
+        print(f'Portfolio, Work, {len(previews)} project pages and catalog OK')
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(check_tool, [tools[k] for k in args.ids] if args.ids else catalog))

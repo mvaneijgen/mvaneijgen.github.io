@@ -19,7 +19,7 @@
     </nav>
     {% endif %}
   </div><!-- /perspective -->
-  {% if page.url == '/work/' or page.url == '/' %}
+  {% if page.url == '/work/' or page.url == '/' or page.layout == 'tool-project' %}
   {% if site.perspective %}
   <script>
     const menuButton = document.getElementById('showMenu')

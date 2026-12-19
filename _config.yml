@@ -28,6 +28,9 @@ collections:
   work:
     output: true
     permalink: /work/:title/
+  tool_projects:
+    output: true
+    permalink: /work/:path/
   product:
     output: false
   team:

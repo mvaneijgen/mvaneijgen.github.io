@@ -1,5 +1,6 @@
 {% assign canonical = page.url | prepend: site.url %}
 {% assign label = page.title | default: page.name | remove: '.html' | replace: '-', ' ' %}
+{% if page.layout == 'tool-project' %}{% assign label = page.title %}{% endif %}
 {% capture title %}{% if page.url == '/' %}{{ site.name }} · Grafisch ontwerp en webontwikkeling{% else %}{{ label | strip | escape }} · {{ site.name }}{% endif %}{% endcapture %}
 {% assign summary = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | strip | truncate: 160 | escape %}
 {% assign image = page.share_image | default: site.default_image | prepend: site.url %}
