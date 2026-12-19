@@ -7,7 +7,7 @@
       <a class="case-open" href="{{ include.launch | escape }}">Open {{ include.title | escape }} <span aria-hidden="true">↗</span></a>
     {% endif %}
   </div>
-  <a class="case-screen" href="{{ include.image | escape }}" aria-label="Vergroot afbeelding van {{ include.title | escape }}">
+  <a class="case-screen" href="{{ include.image | escape }}" aria-label="{% if page.lang == 'en' %}Enlarge image for{% else %}Vergroot afbeelding van{% endif %} {{ include.title | escape }}">
     <img src="{{ include.image | escape }}" width="1200" height="675" fetchpriority="high" alt="{{ include.alt | escape }}">
   </a>
 </header>

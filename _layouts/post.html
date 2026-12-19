@@ -3,10 +3,11 @@ layout: default
 ---
 {% assign cover = '/img/blog/' | append: page.image %}
 <main class="case">
-  {% include story-header.html back="/blog/" section="Blog" title=page.title image=cover alt=page.title %}
+  {% assign alt = page.screen_alt | default: page.title %}
+  {% include story-header.html back="/blog/" section="Blog" title=page.title image=cover alt=alt %}
   <article class="case-story post-content">
     <div class="case-credit">
-      <a href="/">{{ page.author | default: site.name | escape }}</a>{% if page.meta %} · {{ page.meta | escape }}{% endif %}
+      <a href="/">{{ page.author | default: site.name | escape }}</a>{% if page.forum %} · <a href="{{ page.forum | escape }}">Original GSAP discussion</a>{% endif %}{% if page.meta %} · {{ page.meta | escape }}{% endif %}
     </div>
     {{ content }}
   </article>
@@ -18,3 +19,16 @@ layout: default
     </a>
   {% endif %}
 </main>
+{% if page.forum %}
+  <script>
+    // Keep demos idle until requested. Closing a demo also stops playback.
+    document.querySelectorAll('.pen details').forEach(details => {
+      details.hidden = false
+      const frame = details.querySelector('iframe')
+      details.addEventListener('toggle', () => {
+        if (details.open) frame.src = frame.dataset.src
+        else frame.removeAttribute('src')
+      })
+    })
+  </script>
+{% endif %}

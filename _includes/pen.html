@@ -1,0 +1,8 @@
+{% assign owner = include.owner | default: site.codepen_username %}
+<div class="pen">
+  <a href="https://codepen.io/{{ owner }}/pen/{{ include.id }}">{{ include.title | escape }} on CodePen ↗</a>
+  <details hidden>
+    <summary>Interactive demo</summary>
+    <iframe title="{{ include.title | escape }}" data-src="https://codepen.io/{{ owner }}/embed/{{ include.id }}?default-tab=result" loading="lazy" allowfullscreen></iframe>
+  </details>
+</div>

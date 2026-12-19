@@ -1,6 +1,6 @@
 {% assign canonical = page.url | prepend: site.url %}
 {% assign label = page.title | default: page.name | remove: '.html' | replace: '-', ' ' %}
-{% if page.layout == 'tool-project' %}{% assign label = page.title %}{% endif %}
+{% if page.layout == 'tool-project' or page.forum %}{% assign label = page.title %}{% endif %}
 {% capture title %}{% if page.url == '/' %}{{ site.name }} · Grafisch ontwerp en webontwikkeling{% else %}{{ label | strip | escape }} · {{ site.name }}{% endif %}{% endcapture %}
 {% assign summary = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | strip | truncate: 160 | escape %}
 {% assign image = page.share_image | default: site.default_image | prepend: site.url %}
@@ -30,3 +30,21 @@
   <meta name="twitter:description" content="{{ summary }}">
   <meta name="twitter:image" content="{{ image }}">
   <meta name="twitter:image:alt" content="{{ image_alt | escape }}">
+
+{% if page.forum %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": {{ canonical | jsonify }},
+  "url": {{ canonical | jsonify }},
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "inLanguage": {{ page.lang | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "image": {{ image | jsonify }},
+  "author": { "@type": "Person", "name": {{ site.name | jsonify }}, "url": "{{ site.url }}/" },
+  "isBasedOn": {{ page.forum | jsonify }}
+}
+</script>
+{% endif %}
