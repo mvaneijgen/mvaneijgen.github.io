@@ -1,20 +1,20 @@
 ---
 layout: default
 ---
-<header class="work-header flex">
-  <img class="cover" src="/img/work/{{ page.title | slugify }}-header.jpg" alt="{{ page.excerpt }}" />
-  <div class="inner">
-    <h1>{{ page.title }}</h1>
-  </div>
-</header>
-<div class="row min-margin">
-  <div class="inner">
-    <p class="excerpt">{{ page.excerpt }}</p>
+{% assign slug = page.title | slugify %}
+{% assign cover = '/img/work/' | append: slug | append: '-header.jpg' %}
+<main class="case">
+  {% include story-header.html back="/work/" section="Alle projecten" title=page.title summary=page.excerpt image=cover alt=page.title %}
+  <article class="case-story">
+    <div class="case-credit"><a href="/">{{ site.name | escape }}</a></div>
     {{ content }}
-  </div>
-</div>
-<div class="image-container">
-  {% for i in (1..page.image) %}
-     <img src="/img/work/{{ page.title | slugify }}-{{ i }}.jpg">
-  {% endfor %}
-</div>
+  </article>
+  {% if page.image %}
+    {% assign gallery = page.gallery | default: slug %}
+    <div class="image-container">
+      {% for i in (1..page.image) %}
+        <img src="/img/work/{{ gallery }}-{{ i }}.jpg" loading="lazy" alt="{{ page.title | escape }} – beeld {{ i }} van {{ page.image }}">
+      {% endfor %}
+    </div>
+  {% endif %}
+</main>

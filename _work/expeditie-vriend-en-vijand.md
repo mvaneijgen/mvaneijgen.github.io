@@ -8,6 +8,7 @@ excerpt: Campagne website over de confrontatiecontainers van Critical Mass
 featured: false
 website: //vriendenvijand.nl
 image: 3
+gallery: vriendenvijand
 published: true
 order: 100
 ---

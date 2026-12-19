@@ -613,11 +613,29 @@ body:not(.index) .site-header:hover > * {
   transition: opacity .4s ease;
   margin-bottom: 10px;
 }
-.site-footer a:hover {
+.site-footer a:hover, .site-footer a:focus-visible {
+	opacity: 1;
+	text-decoration: underline;
+}
+.site-footer a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+.site-footer .footer-posts {
+	font: 400 16px/1.5 system-ui, sans-serif;
+}
+.site-footer .footer-posts h4 {
+	font-weight: 700;
+}
+.site-footer .footer-posts a {
+	font-weight: 400;
 	opacity: 1;
 }
-.site-footer .footer-posts > * > * {
-	display: inline-block;
+@media (min-width: 700px) {
+	.site-footer .footer-posts {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
 }
 .site-footer .footer-posts > *:nth-child(2n+1) {
 	background: rgba(0, 0, 0, 0.1);

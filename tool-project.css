@@ -14,6 +14,8 @@
   font: 700 clamp(38px, 5.2vw, 88px)/1.04 system-ui, sans-serif;
   text-wrap: balance; overflow-wrap: anywhere;
 }
+.case-intro > :last-child { margin-bottom: 0; }
+.project .case-intro h1, .post .case-intro h1 { font-size: clamp(36px, 4.45vw, 76px); }
 .case-intro p { font-size: clamp(18px, 1.65vw, 26px); line-height: 1.45; text-wrap: pretty; }
 .case .case-open {
   display: inline-block; padding: 13px 22px; background: white; color: #053e41;
@@ -22,18 +24,27 @@
 .case-open span { margin-left: 6px; }
 .case .case-open:focus-visible { outline-color: white; }
 .case-screen { display: block; color: white; cursor: zoom-in; }
-.case-screen img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 14px 40px #00232655; }
-.case-story { width: min(88%, 680px); margin: clamp(42px, 6vw, 84px) auto; }
+.case-screen img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; box-shadow: 0 14px 40px #00232655; }
+.case-story { overflow-wrap: anywhere; width: min(88%, 680px); margin: clamp(42px, 6vw, 84px) auto; }
 .case-credit { margin-bottom: 20px; color: #246869; font-size: 15px; }
 .case-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.case-story p:first-of-type { font-size: clamp(21px, 2vw, 27px); line-height: 1.45; letter-spacing: -.02em; }
+.case-story > p:first-of-type { font-size: clamp(21px, 2vw, 27px); line-height: 1.45; letter-spacing: -.02em; }
 .case h2 { margin: 42px 0 12px; text-align: left; letter-spacing: -.025em; font: 700 28px/1.2 system-ui, sans-serif; text-transform: none; }
 .case-story code { font-size: .9em; background: #e3f6f3; padding: 2px 4px; overflow-wrap: anywhere; }
+.case-story :is(li, em, blockquote) { font-weight: 400; }
+.case-story strong { font-weight: 700; }
+.case-story p a { color: #006a67; text-decoration: underline; text-underline-offset: 3px; }
+.case-story :is(iframe, img) { max-width: 100%; }
+.case-story iframe[src*="player.vimeo.com"] { width: 100%; height: auto; aspect-ratio: 16/9; }
+.case .image-container img { display: block; }
+.case .next { background: #045a59; padding: clamp(32px, 5vw, 72px) 6%; }
+.case .next h2 { max-width: 680px; margin: 8px 0 0; }
+.case .next:focus-visible { outline: 3px solid white; outline-offset: -6px; }
 .case-related h2 { text-align: center; margin: 0 0 26px; }
 .case .tool-launch { font-weight: 600; }
 .case .caption { font-weight: 500; }
 @media (max-width: 960px) {
   .case-header { grid-template-columns: 1fr; padding: 28px 6% 40px; }
   .case-intro h1 { margin-top: 20px; }
-  .case-intro p { margin-bottom: 20px; }
+  .case-intro p:not(:last-child) { margin-bottom: 20px; }
 }

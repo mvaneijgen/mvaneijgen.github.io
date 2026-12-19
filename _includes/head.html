@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="/work-grid.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;700&amp;display=swap">
   {% endif %}
-  {% if page.layout == 'tool-project' %}<link rel="stylesheet" href="/tool-project.css">{% endif %}
+  {% if page.layout == 'tool-project' or page.layout == 'project' or page.layout == 'post' %}
+  <link rel="stylesheet" href="/tool-project.css">
+  {% endif %}
   {% include icons.html %}
 </head>

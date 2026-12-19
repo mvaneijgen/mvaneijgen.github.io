@@ -1,0 +1,13 @@
+<header class="case-header">
+  <div class="case-intro">
+    <a class="case-back" href="{{ include.back }}"><span aria-hidden="true">←</span> {{ include.section }}</a>
+    <h1>{{ include.title | escape }}</h1>
+    {% if include.summary %}<p>{{ include.summary | escape }}</p>{% endif %}
+    {% if include.launch %}
+      <a class="case-open" href="{{ include.launch | escape }}">Open {{ include.title | escape }} <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </div>
+  <a class="case-screen" href="{{ include.image | escape }}" aria-label="Vergroot afbeelding van {{ include.title | escape }}">
+    <img src="{{ include.image | escape }}" width="1200" height="675" fetchpriority="high" alt="{{ include.alt | escape }}">
+  </a>
+</header>

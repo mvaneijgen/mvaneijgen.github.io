@@ -4,19 +4,11 @@ layout: default
 {% assign tool = site.data.tools | where: 'id', page.slug | first %}
 {% assign slug = tool.title | slugify %}
 <main class="case">
-  <header class="case-header">
-    <div class="case-intro">
-      <a class="case-back" href="/work/#{{ tool.id }}"><span aria-hidden="true">←</span> Alle projecten</a>
-      <h1>{{ tool.title | escape }}</h1>
-      <p>{{ tool.excerpt | escape }}</p>
-      <a class="case-open" href="{{ tool.url | escape }}">Open {{ tool.title | escape }} <span aria-hidden="true">↗</span></a>
-    </div>
-    <a class="case-screen" href="/img/work/{{ slug }}-thumb.jpg" aria-label="Vergroot schermafbeelding van {{ tool.title | escape }}">
-      <img src="/img/work/{{ slug }}-thumb.jpg" width="1200" height="675" fetchpriority="high" alt="{{ page.screen_alt | escape }}">
-    </a>
-  </header>
+  {% assign back = '/work/#' | append: tool.id %}
+  {% assign cover = '/img/work/' | append: slug | append: '-thumb.jpg' %}
+  {% include story-header.html back=back section="Alle projecten" title=tool.title summary=tool.excerpt launch=tool.url image=cover alt=page.screen_alt %}
   <article class="case-story">
-    <div class="case-credit"><a href="/">Mitchel van Eijgen</a> · {{ tool.date | date: "%Y" }}</div>
+    <div class="case-credit"><a href="/">{{ site.name | escape }}</a></div>
     {{ content }}
   </article>
   {% if tool.related.size > 0 %}

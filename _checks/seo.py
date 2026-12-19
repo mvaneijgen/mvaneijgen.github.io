@@ -22,6 +22,7 @@ class Page(HTMLParser):
         self.tags, self.anchors, self.schemas = {}, [], []
         self.h1 = self.grids = 0
         self.cards, self.launches, self.tiles = [], [], []
+        self.footer_projects = []
         self.screen = None
         self.story = False
         self.paragraphs = 0
@@ -48,6 +49,8 @@ class Page(HTMLParser):
         elif name == 'img' and a.get('fetchpriority') == 'high' and a.get('src', '').startswith('/img/work/'):
             self.screen = a
         elif name == 'a':
+            if 'footer-project' in a.get('class', '').split():
+                self.footer_projects.append(urljoin(SITE, a['href']))
             if 'tool-launch' in a.get('class', '').split():
                 self.launches.append(a['href'])
             if 'thumb' in a.get('class', '').split():
@@ -214,6 +217,7 @@ if __name__ == '__main__':
         cases = {project_url(key): key for key in tools}
         assert set(cases) <= set(work.cards), 'Missing tool project'
         for page in [work, home]:
+            assert page.footer_projects == work.cards[:3], 'Footer should link to the latest three projects'
             assert page.tiles == [cases[url] for url in page.cards if url in cases]
             assert page.launches == [tools[key]['url'] for key in page.tiles]
         for entry in items:
