@@ -1,39 +1,11 @@
 ---
 layout: default
 permalink: work/
-tools:
-  - title: Filter Lab
-    url: https://filters.mvaneijgen.nl/
-    excerpt: Ontwerp en animeer filters voor tekst en beeld met SVG en PixiJS
-  - title: Clip / Path
-    url: https://clip-path.mvaneijgen.nl/
-    excerpt: Teken een vorm en kopieer de CSS voor clip-path
-  - title: 4096 Colors
-    url: https://colors.mvaneijgen.nl/
-    excerpt: Maak een kleurenpalet met korte hexadecimale kleurcodes
-  - title: Foldform
-    url: https://foldform.mvaneijgen.nl/
-    excerpt: Ontwerp een kartonnen doos op maat en print de uitslag
-  - title: Text
-    url: https://text.mvaneijgen.nl/
-    excerpt: Maak aantekeningen en reken terwijl je typt
-  - title: Launcher
-    url: https://launcher.mvaneijgen.nl/
-    excerpt: Probeer een webapp met snelkoppelingen en klantenkaarten voor de iPhone
-  - title: Handwired Keyboards
-    url: https://mvaneijgen.nl/keyboard/
-    excerpt: Bekijk zelfgebouwde toetsenborden en genereer toetscombinaties voor QMK
-  - title: The Game Shelf
-    url: https://dungeon54.mvaneijgen.nl/
-    excerpt: Speel kaartspellen en los dagelijkse puzzels op in je browser
-  - title: Mijn tic & ik
-    url: https://mijn-tic-en-ik.mvaneijgen.nl/
-    excerpt: Ontdek gewoontes van anderen en deel je eigen rituelen anoniem
 ---
 
 <div class="row work">
 	{% assign projects = site.work | sort: "date" | reverse %}
-	{% assign published = page.tools | concat: projects %}
+	{% assign published = site.data.tools | concat: projects %}
 	{% for post in published %}
 	<a href="{{ post.url }}" class="thumb">
 		<img class="cover" src="/img/work/{{ post.title | slugify }}-thumb.jpg" alt="{{ post.title | escape }} | {{ post.excerpt | escape }}">

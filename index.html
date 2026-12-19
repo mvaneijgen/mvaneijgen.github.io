@@ -9,10 +9,10 @@ layout: default
 	{% include line.svg %}
 </div>
 <div class="row work">
-	{% assign published = (site.work | where:"featured","true") %}
-	{% for post in published limit:6%}
+	{% assign published = site.data.tools | concat: site.work | sort: "date" | reverse %}
+	{% for post in published limit: 6 %}
 	<a href="{{ post.url }}" class="thumb">
-		<img class="cover" src="/img/work/{{ post.title | slugify }}-thumb.jpg" alt="{{ post.title }} | {{ post.excerpt }}">
+		<img class="cover" src="/img/work/{{ post.title | slugify }}-thumb.jpg" alt="{{ post.title | escape }} | {{ post.excerpt | escape }}">
 		<img class="logo" src="/img/work/{{ post.title | slugify }}-logo.png" alt="{{ post.opdrachtgever }}">
 	</a>
 	{% endfor %}
