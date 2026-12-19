@@ -31,9 +31,18 @@
 .case-story > p:first-of-type { font-size: clamp(21px, 2vw, 27px); line-height: 1.45; letter-spacing: -.02em; }
 .case h2 { margin: 42px 0 12px; text-align: left; letter-spacing: -.025em; font: 700 28px/1.2 system-ui, sans-serif; text-transform: none; }
 .case-story code { font-size: .9em; background: #e3f6f3; padding: 2px 4px; overflow-wrap: anywhere; }
-.case-story :is(li, em, blockquote) { font-weight: 400; }
+.case-story :is(ul, ol) {
+  margin: 0 0 30px;
+  padding-inline-start: 1.35em;
+  font: inherit;
+}
+.case-story li { padding-inline-start: .25em; font: inherit; }
+.case-story li::marker { color: #00736c; font-weight: 700; }
+.case-story li + li, .case-story li :is(ul, ol) { margin-top: 1em; }
+.case-story li > :last-child { margin-bottom: 0; }
+.case-story :is(em, blockquote) { font-weight: 400; }
 .case-story strong { font-weight: 700; }
-.case-story p a { color: #006a67; text-decoration: underline; text-underline-offset: 3px; }
+.case-story :is(p, li) a { color: #006a67; text-decoration: underline; text-underline-offset: 3px; }
 .case-story :is(iframe, img) { max-width: 100%; }
 .case-story iframe[src*="player.vimeo.com"] { width: 100%; height: auto; aspect-ratio: 16/9; }
 .case .image-container img { display: block; }
