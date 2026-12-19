@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import subprocess
+from urllib.robotparser import RobotFileParser
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
@@ -164,7 +165,17 @@ if __name__ == '__main__':
         assert all((t['id'], t['url']) in work.anchors for t in catalog)
         sitemap = asset(SITE + 'sitemap.xml', args.site, 'sitemap.xml', 'application/xml|text/xml')
         assert WORK in [e.text for e in ElementTree.fromstring(sitemap).findall('.//{*}loc')]
-        assert (SITE + 'sitemap.xml').encode() in asset(SITE + 'robots.txt', args.site, 'robots.txt', 'text/plain')
+        robots = asset(SITE + 'robots.txt', args.site, 'robots.txt', 'text/plain')
+        rules = RobotFileParser()
+        rules.parse(robots.decode().splitlines())
+        for path in [WORK, SITE + 'keyboard/', SITE + 'sitemap.xml']:
+            assert rules.can_fetch('Googlebot', path), path
+        expected = [SITE + 'sitemap.xml', SITE + 'keyboard/sitemap.xml']
+        if args.live and b'content signals' in robots.lower() and not rules.site_maps():
+            # Cloudflare can serve its previous managed response until the edge TTL expires.
+            print('::warning::Cached robots.txt lacks sitemap references. Checking a fresh response.')
+            robots = asset(SITE + 'robots.txt?check=work', None, '', 'text/plain')
+        assert all(item.encode() in robots for item in expected), 'Missing sitemap reference in robots.txt'
         print('Portfolio, Work and catalog OK')
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(check_tool, [tools[k] for k in args.ids] if args.ids else catalog))
