@@ -580,12 +580,6 @@ body:not(.index) .site-header:hover > * {
 .pletterij {
 	min-height: 450px;
 }
-.address span {
-	display: block;
-}
-.address .inner {
-  max-width: 500px;
-}
 /* END Contact
 ———————————————————————————————————— */
 /* Footer
@@ -633,12 +627,9 @@ body:not(.index) .site-header:hover > * {
 	filter: grayscale(100%);
 	flex: none;
 }
-.footer-info p, .footer-info address {
+.footer-info p {
 	margin: 0;
 	font-weight: 400;
-}
-.footer-info address {
-	margin-bottom: 12px;
 }
 @media (min-width: 640px) {
 	.footer-grid {
@@ -723,10 +714,6 @@ nav.outer-nav.right.vertical {
 	}
 	header .nav-main li {
 		margin-bottom: 20px;
-	}
-	.address .inner > * {
-		display: inline-block;
-		width: 49%
 	}
 }
 @media only screen and (max-width : 769px) {
