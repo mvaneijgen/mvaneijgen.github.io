@@ -17,7 +17,7 @@ layout: default
     <div class="row work">
       {% for id in tool.related %}
         {% assign post = site.data.tools | where: 'id', id | first %}
-        {% include work-card.html %}
+        {% include work-card.html show_launch=true %}
       {% endfor %}
     </div>
   </nav>

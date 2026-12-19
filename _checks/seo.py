@@ -219,7 +219,7 @@ if __name__ == '__main__':
         for page in [work, home]:
             assert page.footer_projects == work.cards[:3], 'Footer should link to the latest three projects'
             assert page.tiles == [cases[url] for url in page.cards if url in cases]
-            assert page.launches == [tools[key]['url'] for key in page.tiles]
+            assert not page.launches, 'Overview cards should only link to project pages'
         for entry in items:
             item = entry['item']
             if item['url'] in cases:

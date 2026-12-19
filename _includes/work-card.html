@@ -5,6 +5,7 @@
   <img class="logo" src="/img/work/{{ slug }}-logo.png" alt="{{ post.title | escape }}" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
   {% if post.related %}<span class="caption">{{ post.excerpt | escape }}</span>{% endif %}
 </a>
-{% if post.related %}
+{% if include.show_launch and post.related %}
   <a class="tool-launch" href="{{ post.url | escape }}" aria-label="Open tool – {{ post.title | escape }}">Open tool <span aria-hidden="true">↗</span></a>
-</div>{% endif %}
+{% endif %}
+{% if post.related %}</div>{% endif %}
