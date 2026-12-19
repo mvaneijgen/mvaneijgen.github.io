@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="{{ site.baseurl }}">
   {% include meta.html %}
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v={{ site.github.build_revision | default: 'footer-1' }}">
   {% if page.url == '/work/' or page.url == '/' or page.layout == 'tool-project' %}
   <link rel="stylesheet" href="/work-grid.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;700&amp;display=swap">
