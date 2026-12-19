@@ -20,7 +20,8 @@ class Page(HTMLParser):
     def __init__(self, source):
         super().__init__()
         self.tags, self.anchors, self.schemas = {}, [], []
-        self.h1 = 0
+        self.h1 = self.grids = 0
+        self.cards = []
         self.schema = self.title = False
         self.feed(source.decode())
         self.close()
@@ -33,7 +34,11 @@ class Page(HTMLParser):
             self.tags['lang'] = a.get('lang')
         elif name == 'h1':
             self.h1 += 1
+        elif name == 'div' and 'work' in a.get('class', '').split():
+            self.grids += 1
         elif name == 'a':
+            if 'thumb' in a.get('class', '').split():
+                self.cards.append(urljoin(SITE, a['href']))
             self.anchors.append((a.get('id'), a.get('href')))
         elif name == 'script':
             self.schema = a.get('type') == 'application/ld+json'
@@ -161,10 +166,17 @@ if __name__ == '__main__':
         assert entries == catalog, 'Work catalog does not match the YAML source'
         listing, = work.schemas
         assert listing['@type'] == 'CollectionPage' and listing['@id'] == WORK
-        assert [e['item']['url'] for e in listing['mainEntity']['itemListElement']] == [t['url'] for t in catalog]
+        items = listing['mainEntity']['itemListElement']
+        assert work.grids == 1 and home.cards == work.cards[:6], 'Work and homepage grids disagree'
+        assert listing['mainEntity']['numberOfItems'] == len(set(work.cards)) == len(work.cards)
+        assert [e['item']['url'] for e in items] == work.cards, 'Work schema differs from grid'
+        assert {e['item']['url'] for e in items if e['item']['@type'] == 'WebApplication'} == {t['url'] for t in catalog}
         assert all((t['id'], t['url']) in work.anchors for t in catalog)
         sitemap = asset(SITE + 'sitemap.xml', args.site, 'sitemap.xml', 'application/xml|text/xml')
-        assert WORK in [e.text for e in ElementTree.fromstring(sitemap).findall('.//{*}loc')]
+        urls = {e.text for e in ElementTree.fromstring(sitemap).findall('.//{*}loc')}
+        assert WORK in urls
+        projects = {url for url in urls if url.startswith(WORK) and url != WORK}
+        assert projects == {e['item']['url'] for e in items if e['item']['@type'] == 'CreativeWork'}
         robots = asset(SITE + 'robots.txt', args.site, 'robots.txt', 'text/plain')
         rules = RobotFileParser()
         rules.parse(robots.decode().splitlines())

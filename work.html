@@ -9,16 +9,10 @@ share_alt: Webtools en ontwerpprojecten van Mitchel van Eijgen
 <main>
   <div class="work-intro">
     <h1>Webtools en ontwerpprojecten</h1>
-    <p>Ik maak gereedschap voor mijn eigen werk en hobby’s. Kies een tool om hem in je browser te gebruiken.</p>
+    <p>Ik maak webtools voor mijn werk en hobby’s. Probeer ze in je browser of bekijk mijn grafische en interactieve projecten.</p>
   </div>
+  {% assign projects = site.data.tools | concat: site.work | sort: "date" | reverse %}
   <div class="row work">
-    {% for post in site.data.tools %}
-      {% include work-card.html %}
-    {% endfor %}
-  </div>
-  <h2 class="work-intro">Ontwerpprojecten</h2>
-  <div class="row work">
-    {% assign projects = site.work | sort: "date" | reverse %}
     {% for post in projects %}
       {% include work-card.html %}
     {% endfor %}
@@ -35,17 +29,27 @@ share_alt: Webtools en ontwerpprojecten van Mitchel van Eijgen
   "author": {"@type": "Person", "name": {{ site.name | jsonify }}, "url": "{{ site.url }}/"},
   "mainEntity": {
     "@type": "ItemList",
-    "name": "Webtools",
-    "numberOfItems": {{ site.data.tools | size }},
+    "name": {{ page.title | jsonify }},
+    "numberOfItems": {{ projects | size }},
     "itemListElement": [
-      {% for tool in site.data.tools %}
+    {% for post in projects %}
       {"@type": "ListItem", "position": {{ forloop.index }}, "item": {
-        "@type": "WebApplication", "@id": "{{ tool.url }}#app", "name": {{ tool.title | jsonify }},
-        "url": {{ tool.url | jsonify }}, "description": {{ tool.excerpt | jsonify }},
-        "applicationCategory": {{ tool.category | jsonify }}, "inLanguage": {{ tool.lang | jsonify }},
-        "image": {{ tool.url | append: tool.image | jsonify }}
+        "name": {{ post.title | jsonify }},
+        {% if post.related %}
+        "@type": "WebApplication",
+        "@id": "{{ post.url }}#app",
+        "url": {{ post.url | jsonify }},
+        "description": {{ post.excerpt | jsonify }},
+        "applicationCategory": {{ post.category | jsonify }},
+        "inLanguage": {{ post.lang | jsonify }},
+        "image": {{ post.url | append: post.image | jsonify }}
+        {% else %}
+        "@type": "CreativeWork",
+        "url": {{ site.url | append: post.url | jsonify }},
+        "image": "{{ site.url }}/img/work/{{ post.title | slugify }}-thumb.jpg"
+        {% endif %}
       }}{% unless forloop.last %},{% endunless %}
-      {% endfor %}
+    {% endfor %}
     ]
   }
 }

@@ -1,5 +1,5 @@
 .work-intro { padding: clamp(24px, 4vw, 56px) 5%; text-align: center; margin: 0; }
-.work-intro h1, h2.work-intro { overflow-wrap: anywhere; font-size: clamp(24px, 3.2vw, 44px); line-height: 1.18; }
+.work-intro h1 { overflow-wrap: anywhere; font-size: clamp(24px, 3.2vw, 44px); line-height: 1.18; }
 .work-intro p { margin: 12px auto 0; max-width: 62ch; font: 400 17px/1.5 system-ui, sans-serif; }
 .row.work .thumb { position: relative; overflow: hidden; isolation: isolate; }
 .thumb .work-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
