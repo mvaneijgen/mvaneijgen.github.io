@@ -4,10 +4,10 @@ lang: en
 title: "Building my own baby monitor with an old phone and WebRTC"
 date: 2026-12-20 08:55:00 +0100
 description: "Why should video leave the house to get to the next room? I built a baby monitor with an old phone, two browsers and WebRTC."
-image: baby-monitor.jpg
-screen_alt: "The monitor shows a simulated view of a cot, with controls to rotate the video, talk and open picture-in-picture."
-share_image: /img/blog/baby-monitor-1.jpg
-share_alt: "Building my own baby monitor with an old phone and WebRTC. The monitor displays an AI-generated nursery scene."
+image: baby-monitor-viewer-2.jpg
+screen_alt: "The monitor shows a blurred view of an empty cot, with controls to rotate the video, talk and open picture-in-picture."
+share_image: /img/blog/baby-monitor-2.jpg
+share_alt: "Building my own baby monitor with an old phone and WebRTC. The monitor displays a softly blurred, AI-generated nursery with an empty cot."
 meta: "The screenshots use an AI-generated nursery scene."
 ---
 
@@ -23,7 +23,7 @@ Old phones are great for this. They’ve got a camera, a microphone, Wi-Fi and a
 
 On my laptop I open the exact same page and tap **Use as monitor**.
 
-<a href="/img/blog/baby-monitor-camera.jpg"><img src="/img/blog/baby-monitor-camera.jpg" width="1200" height="675" style="height: auto" loading="lazy" alt="Camera view on the old phone, with one viewer connected and a large Make screen black button."></a>
+<a href="/img/blog/baby-monitor-camera-2.jpg"><img src="/img/blog/baby-monitor-camera-2.jpg" width="1200" height="675" style="height: auto" loading="lazy" alt="Camera view on the old phone, with one viewer connected and a large Make screen black button."></a>
 
 My favourite button on the camera side is **Make screen black**. I’ve gone to all this trouble to see if the baby’s asleep. The last thing I need is a phone lighting up the room. One tap hides the picture and controls while the camera keeps streaming. Tap anywhere to bring them back.
 
@@ -35,11 +35,11 @@ I use [Tailscale](https://tailscale.com/) to keep the page on my private network
 
 If they can’t connect directly, the encrypted stream can go through a relay. So I put the connection type in the **More** menu. I can check which route WebRTC picked.
 
-<a href="/img/blog/baby-monitor-settings.jpg"><img src="/img/blog/baby-monitor-settings.jpg" width="1200" height="675" style="height: auto" loading="lazy" alt="Monitor settings showing Direct connection below the Flip, Reset, Low light and Audio only buttons."></a>
+<a href="/img/blog/baby-monitor-settings-2.jpg"><img src="/img/blog/baby-monitor-settings-2.jpg" width="1200" height="675" style="height: auto" loading="lazy" alt="Monitor settings showing Direct connection below the Flip, Reset, Low light and Audio only buttons."></a>
 
-## The baby’s upside down
+## The room’s upside down
 
-Well, the picture is. The first time the monitor connected for these screenshots, the picture came through upside down. Two taps on the rotate button put it the right way up. No need to go back into the room and fiddle with the phone.
+The first time the monitor connected for these screenshots, the picture came through upside down. Two taps on the rotate button put it the right way up. No need to go back into the room and fiddle with the phone.
 
 That’s what I like about building both ends. I get to decide which buttons I want within reach, what goes in a menu and how much space I set aside for ads.
 
