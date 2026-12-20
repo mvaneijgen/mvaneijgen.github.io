@@ -38,7 +38,7 @@ gsap.to(window, {
 });
 ~~~
 
-Click the button twice. Do you end up at 2,000 pixels? Nope. Both times you're asking for a position 1,000 pixels from the top of the page. That little detail is going to bite us in a minute.
+Click the button twice. Do you end up at 2,000 pixels? Nope. Both times, you're asking for a position 1,000 pixels from the top of the page. That little detail is going to bite us in a minute.
 
 {% include pen.html id="JjVQOyK" title="Scroll to 1,000 pixels" %}
 
@@ -50,7 +50,7 @@ Great! Now add a full-screen introduction above the cards. Why are we looking at
 
 ## Include the start of the pin
 
-We've used up a whole window height just getting to the animation. Luckily ScrollTrigger has already measured that distance. Here's the calculation inside the button's click handler, assuming `tl` is our scrubbed timeline.
+We've used up a whole window height just getting to the animation. Luckily, ScrollTrigger has already measured that distance. Here's the calculation inside the button's click handler, assuming `tl` is our scrubbed timeline.
 
 ~~~js
 const st = tl.scrollTrigger;
@@ -103,7 +103,7 @@ Change one tween's duration and try again. The button still takes you to the end
 
 ## What if I don't have labels?
 
-For a point halfway through the scroll range I can use `st.start + (st.end - st.start) * 0.5`. Swap `0.5` for any progress value between zero and one. Halfway through the timeline only means the third card is in place if that's how you've timed it.
+For a point halfway through the scroll range, I can use `st.start + (st.end - st.start) * 0.5`. Swap `0.5` for any progress value between zero and one. Halfway through the timeline only means the third card is in place if that's how you've timed it.
 
 {% include pen.html id="LEYpKGw" title="Scroll to a progress value" %}
 

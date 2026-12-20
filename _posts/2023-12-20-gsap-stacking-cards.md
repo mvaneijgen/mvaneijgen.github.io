@@ -37,7 +37,7 @@ All the cards occupy the same cell. The nice thing about Grid here is that even 
 
 {% include pen.html id="NWJKagv" title="All five cards in one grid cell" %}
 
-In a real project I like Cassie's idea of adding the stacking styles when the JavaScript runs. That way, if the script never loads, you can still read all five cards. You can also leave them in that original list for people who prefer reduced motion.
+In a real project, I like Cassie's idea of adding the stacking styles when the JavaScript runs. That way, if the script never loads, you can still read all five cards. You can also leave them in that original list for people who prefer reduced motion.
 
 ## One tween will do
 
@@ -55,7 +55,7 @@ tl.from(cards.slice(1), {
 });
 ~~~
 
-I leave the first card alone. Each of the other four starts just over its own height below its final position. A duration of one second and a stagger of one second means one card finishes as the next starts. Try changing just the stagger to `0.5`.
+I leave the first card alone. Each of the other four starts just over its own height below its final position. A duration of one second and a stagger of one second mean one card finishes as the next starts. Try changing just the stagger to `0.5`.
 
 {% include pen.html id="poYzaJW" title="Bring the cards into the stack with one tween" %}
 
@@ -94,7 +94,7 @@ ScrollTrigger.create({
 });
 ~~~
 
-Here each transition gets one viewport height of scrolling. GSAP's default `power1.out` ease gives a tween a nice finish when it plays by itself. With a scrubbed animation I often prefer `ease: "none"`. Move the scrollbar halfway through a transition and the card moves halfway too.
+Here each transition gets one viewport height of scrolling. GSAP's default `power1.out` ease gives a tween a nice finish when it plays by itself. With a scrubbed animation, I often prefer `ease: "none"`. Move the scrollbar halfway through a transition and the card moves halfway too.
 
 {% include pen.html id="gOEYewo" title="Scrub through the stack with ScrollTrigger" %}
 

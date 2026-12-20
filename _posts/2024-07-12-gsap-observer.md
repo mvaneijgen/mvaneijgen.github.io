@@ -45,7 +45,7 @@ Try `tl.tweenTo("second")`. Now try `tl.tweenTo("first")`. That's the whole tric
 
 ## Use the same controls for buttons and gestures
 
-For this example the cards live inside `.deck`, with Previous and Next buttons just outside it. Load GSAP and Observer, then add this below the timeline.
+For this example, the cards live inside `.deck`, with Previous and Next buttons just outside it. Load GSAP and Observer, then add this below the timeline.
 
 ~~~js
 gsap.registerPlugin(Observer);

@@ -19,7 +19,7 @@ As soon as I hear myself asking a question like that, I take a step back. What d
 
 ## Write it out. Yes, by hand.
 
-We've all learnt Don't Repeat Yourself. I'm perfectly happy repeating myself for a bit if it helps me figure out what I'm building.
+We've all learnt “Don't Repeat Yourself”. I'm perfectly happy repeating myself for a bit if it helps me figure out what I'm building.
 
 Say I've got five items. The first two slide in, the third one spins and the last two arrive together. I'll happily start here.
 
@@ -50,7 +50,7 @@ I forked it and swapped some fixed values for values I could calculate. I was st
 
 {% include pen.html id="gOEWYZp" title="Second attempt, replacing fixed values" %}
 
-By version three the animation did what I wanted. There was still some fine-tuning to do, but all the logic was there. About two hundred lines of it.
+By version three, the animation did what I wanted. There was still some fine-tuning to do, but all the logic was there. About two hundred lines of it.
 
 {% include pen.html id="dyrRrvL" title="Third attempt, with the timing in place" %}
 
@@ -68,7 +68,7 @@ tl.from(items.slice(0, 2), { x: -100, stagger: 0.5 })
   .from(items.slice(3, 5), { x: -100 });
 ~~~
 
-In the actual project I could move the repeating parts into a loop. That brought it down to roughly fifty lines. Have a look at the JavaScript in the last two Pens, then play the animations side by side.
+In the actual project, I could move the repeating parts into a loop. That brought it down to roughly fifty lines. Have a look at the JavaScript in the last two Pens, then play the animations side by side.
 
 {% include pen.html id="abMwMYP" title="Fourth attempt, moving the repetition into a loop" %}
 

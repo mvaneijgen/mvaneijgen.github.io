@@ -37,7 +37,7 @@ Use your own image and description. With inline SVG, GSAP can animate the radius
 gsap.to("#aperture", { attr: { r: 475 }, duration: 1 });
 ~~~
 
-Why 475? The distance from the centre to a corner is about 472 units. At 400 you'd still see the corners missing. For a softer reveal, try filling the circle with a white-to-black radial gradient.
+Why 475? The distance from the centre to a corner is about 472 units. At 400, you'd still see the corners missing. For a softer reveal, try filling the circle with a white-to-black radial gradient.
 
 {% include pen.html id="xxMBVqX" title="Reveal an image inside an SVG mask" %}
 
@@ -94,7 +94,7 @@ I learnt this from [Dave Smyth's explanation of clip-path scaling](https://daves
 
 ## One more, because this is fun
 
-At first glance this last example looks like a lot of different animations. Have a look at the stagger. It's the same animation applied to several simple shapes at slightly different times.
+At first glance, this last example looks like a lot of different animations. Have a look at the stagger. It's the same animation applied to several simple shapes at slightly different times.
 
 {% include pen.html id="bGQjVxq" title="Stagger the reveal across multiple clip paths" %}
 
