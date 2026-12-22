@@ -1,8 +1,8 @@
 ---
 layout: tool-project
 title: Text als digitaal kladblok en rekenmachine
-description: Reken een offerte na in Text en lees een Markdown-concept zonder dat lange webadressen de zinnen onderbreken. De oorspronkelijke tekst blijft intact.
-share_image: /img/work/text-case-2.jpg
+description: Bewerk een opgemaakte tekst in Text en kopieer de Markdown met alle links. Reken in hetzelfde kladblok een offerte na.
+share_image: /img/work/text-case-3.jpg
 share_alt: Text met een berekening van uren, tarief en btw
 screen_alt: Op een donker schrijfvlak verschijnen groene uitkomsten direct achter de regels met bedragen en percentages.
 ---
@@ -15,9 +15,9 @@ Geef het aantal uren een naam met `hours = 12` en zet op de volgende regel `rate
 
 ## Een tekst teruglezen
 
-Bij het teruglezen van een concept raak ik de draad kwijt als er midden in een zin een webadres van drie regels staat. Plak bijvoorbeeld `Bekijk [het overzicht](https://mvaneijgen.nl/work/).` in Text en kies **Read**. Je leest nu ‘Bekijk het overzicht.’ De woorden ‘het overzicht’ vormen de link.
+Bij het teruglezen van een concept raak ik de draad kwijt als er midden in een zin een webadres van drie regels staat. Plak bijvoorbeeld `Bekijk [het overzicht](https://mvaneijgen.nl/work/).` in Text. Je leest meteen ‘Bekijk het overzicht.’ De woorden ‘het overzicht’ vormen de link.
 
-De leesweergave zet de alinea’s in een smallere kolom en maakt van `## Boodschappen` een tussenkop. Met **Edit** of de escapetoets ga je terug naar dezelfde plek in de brontekst. Ook de opmaaktekens en het volledige webadres staan er nog.
+Je kunt gewoon verder typen. Verander ‘overzicht’ in ‘werk’ en kopieer de zin. Op het klembord staat nu `Bekijk [het werk](https://mvaneijgen.nl/work/).` Het webadres blijft dus bij de link, ook als je alleen de linktekst kopieert. Wil je het adres zelf aanpassen, kies dan **Source**.
 
 ## Een tijdelijk werkblad
 

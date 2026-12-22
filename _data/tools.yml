@@ -57,14 +57,14 @@
 - title: Text
   date: 2026-12-19T11:07:44+01:00
   url: https://text.mvaneijgen.nl/
-  excerpt: Maak aantekeningen, reken terwijl je typt en lees Markdown zonder opmaaktekens
+  excerpt: Bewerk opgemaakte tekst, kopieer Markdown en reken terwijl je typt
   id: text
   lang: en
   category: UtilitiesApplication
   image: share-1.png
   related: [launcher, keyboard]
-  description: "Use this scratchpad to read Markdown, take quick notes, calculate inline and format code."
-  example: "Type ## Shopping list and choose Read to see a heading. Choose Edit to return to the original Markdown. Type €100 + 21% on its own line and click €121.00 to copy the answer."
+  description: "Edit formatted Markdown, copy the Markdown source, calculate inline and format code in one scratchpad."
+  example: "Type ## Shopping list to make a heading. Edit it directly and copy it to keep the Markdown. Choose Source to change hidden link URLs. Type €100 + 21% on its own line and click €121.00 to copy the answer."
   question: "Will my notes be here tomorrow?"
   answer: "The app works offline after installation, but it never saves notes. Copy anything you need before reloading or leaving."
 
