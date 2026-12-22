@@ -14,7 +14,7 @@ share_alt: Webtools en ontwerpprojecten van Mitchel van Eijgen
   {% assign projects = site.data.tools | concat: site.work | sort: "date" | reverse %}
   <div class="row work">
     {% for post in projects %}
-      {% include work-card.html %}
+      {% include work-card.html show_launch=true %}
     {% endfor %}
   </div>
 </main>

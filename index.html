@@ -11,7 +11,7 @@ layout: default
 <div class="row work">
 	{% assign published = site.data.tools | concat: site.work | sort: "date" | reverse %}
 	{% for post in published limit: 6 %}
-  {% include work-card.html %}
+  {% include work-card.html show_launch=true %}
   {% endfor %}
 </div>
 <a class="work-link" href="/work/">Alle webtools en ontwerpprojecten</a>
