@@ -4,9 +4,9 @@ lang: en
 title: "Longboarding with a stroller"
 date: 2026-12-24 11:30:00 +0100
 description: "My longboard is my main mode of transport. Then I became a dad, took a bag of potatoes for a ride and learned to steer twice."
-image: longboard-setup.jpg
+image: longboarding-with-a-stroller.jpg
 screen_alt: "The Longboard Setup homepage with a turquoise deck, a blue wheel and a banana."
-share_image: /img/blog/longboard-setup-share.jpg
+share_image: /img/blog/longboarding-with-a-stroller-share-1.jpg
 share_alt: "Longboard Setup invites you to build and share a board, with a turquoise deck, a blue wheel and a banana."
 ---
 
