@@ -345,35 +345,80 @@ body:not(.index) .site-header:focus-within > * {
   color: #344;
   font: 700 16px/1.3 system-ui, sans-serif;
 }
+/* The folded M peeks over the sign. Only the artwork moves. */
 a.for-hire, .site-footer a.for-hire {
+  --paper: #fff;
+  --accent: #0ba;
+  position: relative;
   display: inline-flex;
-  align-items: center;
+  flex: none;
+  align-items: flex-end;
   justify-content: center;
-  gap: 6px;
-  padding: 0 15px;
-  min-height: 44px;
-  border-radius: 30px;
-  background: #054b4d;
-  color: white;
-  font: 650 14px/1 system-ui, sans-serif;
-  text-transform: none;
-  white-space: nowrap;
-}
-.for-hire span {
-  font: 600 16px/1 system-ui, sans-serif;
-  writing-mode: horizontal-tb;
+  width: 96px;
+  height: 54px;
+  padding-bottom: 5px;
+  color: #344;
+  text-decoration: none;
 }
 .site-footer a.for-hire {
+  --paper: #344;
+  --accent: #49e1ce;
+  color: white;
   margin-top: 16px;
-  background: #8cf2df;
-  color: #043c3d;
 }
-a.for-hire:hover, a.for-hire:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.for-hire .hire-mascot {
+  position: absolute;
+  width: 56px;
+  height: 28px;
+  top: -3px;
 }
-.site-footer a.for-hire:focus-visible {
-  outline-color: white;
+.hire-face { fill: var(--paper); }
+.hire-spark {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0;
+}
+.hire-sign {
+  position: relative;
+  width: 100%;
+  padding: 6px 0;
+  border: 2px solid;
+  background: var(--paper);
+  box-shadow: 3px 3px var(--accent);
+  font: 700 14px/1 'Roboto', system-ui, sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  transform: rotate(-3deg);
+}
+.hire-sign::before, .hire-sign::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 7px;
+  height: 6px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.hire-sign::before { right: calc(50% + 10px); }
+.hire-sign::after { left: calc(50% + 10px); }
+.for-hire:is(:hover, :focus-visible, :active) .hire-spark { opacity: 1; }
+.for-hire:active .hire-sign { box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hire-sign, .hire-mascot {
+    transition: transform .32s cubic-bezier(.3, 1.8, .45, 1);
+  }
+  .for-hire:is(:hover, :focus-visible) {
+    .hire-mascot { transform: translateY(-4px); }
+    .hire-sign { transform: rotate(3deg); }
+    .hire-wink {
+      transform-origin: 34.5px 13px;
+      animation: hire-wink .55s ease-in-out;
+    }
+  }
+  @keyframes hire-wink {
+    30%, 70% { transform: scale(1.7, .35); }
+  }
 }
 .site-header, .site-header button#showMenu {
 	text-transform: uppercase !important;
@@ -773,7 +818,7 @@ nav.outer-nav.right.vertical {
 	.site-header {
 		flex-direction: column;
 		width: 70px;
-		padding-inline: 12px;
+		padding-inline: 6px;
 		overflow-y: auto;
 		gap: 16px;
 		background: #fff;
@@ -788,10 +833,12 @@ nav.outer-nav.right.vertical {
 		padding-left: 70px;
 	}
 	.site-header .for-hire {
-		writing-mode: vertical-rl;
-		padding: 15px 0;
-		min-width: 44px;
-		flex: none;
+		width: 50px;
+		height: 70px;
+	}
+	.site-header .hire-sign {
+		font-size: 13px;
+		line-height: 1.15;
 	}
 	header .nav-main li + li {
 		margin-top: 20px;
@@ -827,7 +874,7 @@ nav.outer-nav.right.vertical {
 @media (max-width: 359px) {
 	.site-header { padding: 10px 6px; }
 	.site-header ul { gap: 0; }
-	.site-header .for-hire { padding: 0 10px; }
+	.site-header .for-hire { width: 88px; }
 }
 @media only screen and (max-width : 520px) {
 	/* Styles */
