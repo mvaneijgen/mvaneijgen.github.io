@@ -4,7 +4,8 @@ opdrachtgever: CORPUS Reis door de Mens
 title: Selfie van je toekomst
 date: 2015-05-30 16:22:48
 categories: tentoonstelling, installatie, 3d animatie
-excerpt: Het KWF fotohokje maak een 'Selfie van je toekomst'
+search_title: Interactief fotohokje voor KWF in CORPUS
+excerpt: In het fotohokje van KWF in CORPUS laat een animatie aan de hand van je eigen selfie zien wat roken met je lichaam doet.
 featured: false
 website: //corpusexperience.nl
 image:

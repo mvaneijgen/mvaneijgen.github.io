@@ -4,13 +4,15 @@ opdrachtgever: Heldergroen, Nederlandse Vereniging van Banken
 title: Flexibel werken en wonen
 date: 2015-05-30 16:22:48
 categories: website, wordpress
-excerpt: Campagnewebsite over hypotheken voor ZZP’ers en flexwerkers
+search_title: Campagnewebsite over hypotheken voor flexwerkers
+excerpt: Een WordPress-website van de Nederlandse Vereniging van Banken met antwoorden op hypotheekvragen van zzp’ers en flexwerkers.
 featured: false
 website: //flexibelwerkenenwonen.nl
 image: 4
 published: true
 order: 100
 ---
-Flexibel werken en wonen is een campagne van de Nederlandse Vereniging van Banken (NVB). Met de campagne wil het NVB informatie geven aan ZZP'ers en flexwerkers over veelgestelde vragen en onduidelijkheden die er zijn over het verkrijgen van een hypotheek.
 
-In samenwerking met Heldergroen hebben wij de campagne website van Flexibel Werken en Wonen ontwikkeld. Alloy was vanaf de wireframe sessie tot de uiteindelijke oplvering van de website nauw betrokken. De opdrachtgever heeft beschikking gekregen over een eenvoudige te bedienen Content Management Systeem (CMS) in Wordpress voor onderhoud van de website.
+Kun je een hypotheek krijgen als je geen vast contract hebt? Met de campagne Flexibel werken en wonen wilde de Nederlandse Vereniging van Banken die vraag beantwoorden voor zzp’ers en flexwerkers.
+
+Met [Heldergroen](/work/heldergroen/) werkten we vanaf de eerste schetsen van de pagina’s tot aan de oplevering aan de campagnewebsite. We bouwden de site in WordPress zodat de vereniging zelf de antwoorden kon bijwerken.

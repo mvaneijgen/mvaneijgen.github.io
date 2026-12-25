@@ -7,6 +7,14 @@
 .row.work .thumb:hover::before { opacity: .76; }
 .thumb .logo { width: min(74%, 250px); max-height: 125px; object-fit: contain; }
 .thumb .caption { position: absolute; bottom: 0; width: 100%; padding: 46px 8% 20px; color: white; text-align: center; background: linear-gradient(transparent, #002e38b8); font: 500 15px/1.4 system-ui, sans-serif; }
+.row.work > .thumb { flex-direction: column; }
+.row.work > .thumb .logo { margin: auto; }
+.row.work > .thumb .caption {
+  position: static;
+  flex: none;
+  padding-top: 24px;
+  background: linear-gradient(transparent, #002e38ad 25px, #002e38de);
+}
 .row.work .thumb:focus-visible, .row.work .thumb:target { outline: 4px solid #163b43; outline-offset: -5px; }
 .work-link { display: block; padding: 24px; color: #174e50; text-align: center; font-weight: 700; text-decoration: underline; }
 .work-link:focus-visible { outline: 3px solid currentColor; outline-offset: -4px; }

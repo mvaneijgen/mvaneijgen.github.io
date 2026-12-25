@@ -4,7 +4,8 @@ opdrachtgever: Boehringer Ingelheim
 title: Semintra 2d animatie
 date: 2015-05-30 16:22:48
 categories: infographic, 2d animatie
-excerpt: 2D animatie over Semintra, een vloeibaar medicijn voor katten met chronisch nierfalen
+search_title: 2D-animatie over Semintra voor katteneigenaren
+excerpt: Een uitlegvideo van één minuut over chronisch nierfalen bij katten, met illustraties, animatie en een voice-over.
 featured: false
 webiste:
 image: 3

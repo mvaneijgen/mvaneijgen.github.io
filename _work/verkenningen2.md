@@ -4,7 +4,8 @@ opdrachtgever: Explanation Design
 title: Verkenningen II
 date: 2015-05-30 16:22:48
 categories: website, interactief, infographic
-excerpt: Online storytelling met interactieve routes
+search_title: Verkenningen II, interactieve kaart van Schotland
+excerpt: Veertien jaar reizen door Schotland in één interactieve kaart met dagboekfragmenten en datavisualisaties in D3.js.
 featured: false
 website: //verkenningen2.nl
 image: 5

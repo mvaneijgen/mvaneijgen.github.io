@@ -4,7 +4,8 @@ opdrachtgever: Studio Alloy
 title: Van Zwart naar Groen
 date: 2015-07-30 16:22:48
 categories: website, interactief, infographic
-excerpt: Mobiele app over energieproductie in Nederland
+search_title: Van Zwart naar Groen, app over energie in Nederland
+excerpt: Zet in de app een energiecentrale uit en kijk hoeveel windmolens of zonnepanelen nodig zijn om de stroomproductie op peil te houden.
 featured: "true"
 website: //vanzwartnaargroen.nl
 image: 3

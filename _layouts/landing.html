@@ -3,6 +3,10 @@
 <body class="{{ page.layout }} {{ page.path | remove: ".html" }}">
   <link rel="stylesheet" href="css/landing.css">
   <div class="wrapper"><!-- wrapper needed for scroll -->
+    <header class="landing-nav">
+      <a href="/">{{ site.name | escape }}</a>
+      {% include for-hire.html %}
+    </header>
     {{ content }}
     {% include footer.html %}
   </div><!-- wrapper -->

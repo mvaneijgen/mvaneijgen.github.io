@@ -1,7 +1,7 @@
 {% assign canonical = page.url | prepend: site.url %}
 {% assign label = page.title | default: page.name | remove: '.html' | replace: '-', ' ' %}
 {% if page.layout == 'tool-project' or page.forum %}{% assign label = page.title %}{% endif %}
-{% capture title %}{% if page.url == '/' %}{{ site.name }} · Grafisch ontwerp en webontwikkeling{% else %}{{ label | strip | escape }} · {{ site.name }}{% endif %}{% endcapture %}
+{% capture title %}{% if page.url == '/' %}{{ site.name }} · Grafisch ontwerp en webontwikkeling in Haarlem{% else %}{{ page.search_title | default: label | strip | escape }} · {{ site.name }}{% endif %}{% endcapture %}
 {% assign summary = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | strip | truncate: 160 | escape %}
 {% assign image = page.share_image | default: site.default_image | prepend: site.url %}
 {% assign image_alt = page.share_alt | default: 'Mitchel van Eijgen, grafisch ontwerper en webontwikkelaar' %}
@@ -9,7 +9,7 @@
   <meta name="description" content="{{ summary }}">
   <meta name="author" content="{{ site.name }}">
   {% if page.layout == 'post' %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
-  {% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% else %}
+  {% if page.noindex %}<meta name="robots" content="noindex">{% else %}
   <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="{{ canonical | escape }}">
   {% endif %}

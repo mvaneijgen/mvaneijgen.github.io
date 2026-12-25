@@ -1,13 +1,14 @@
 ---
 layout: default
 permalink: /blog/
-title: Blog
+title: GSAP tutorials and DIY projects
 lang: en
-description: GSAP tutorials by Mitchel van Eijgen with CodePen examples for ScrollTrigger, Observer, SVG masks, clip paths and animation timelines.
+description: Learn GSAP ScrollTrigger with working CodePen examples, or see how Mitchel van Eijgen built a baby monitor and his own YouTube feed.
 ---
 
 <main class="case blog-index">
-  <h1>Blog</h1>
+  <h1>{{ page.title }}</h1>
+  <p class="blog-intro">Want to <a href="/blog/gsap-stacking-cards/">stack cards on scroll</a> or <a href="/blog/gsap-scrolltrigger-scrollto/">jump to a point in a GSAP timeline</a>? Try the CodePen examples in my tutorials. I also write about <a href="/blog/what-did-you-build-for-your-home-server/">what I build for my home server</a> and life on a longboard.</p>
   {% for post in site.posts %}
     <a class="blog-entry" href="{{ post.url | escape }}">
       <img src="/img/blog/{{ post.image | escape }}" width="1200" height="675" alt="" {% unless forloop.first %}loading="lazy"{% endunless %}>

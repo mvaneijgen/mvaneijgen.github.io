@@ -1,27 +1,32 @@
 ---
 layout: default
+title: Contact voor ontwerp en webontwikkeling
+description: Neem contact op met Mitchel van Eijgen in Haarlem voor grafisch ontwerp, interactieve websites en animaties met GSAP.
 permalink: contact/
 ---
 
-<div class="row">
-	<div class="inner centered">
-		<h1>Contact</h1>
-	</div>
-</div>
+<main>
+  <div class="row">
+    <div class="inner centered">
+      <h1>Contact</h1>
+      <p>Een website, animatie of webtool laten maken? Neem contact op met Mitchel van Eijgen van Studio Alloy in Haarlem.</p>
+    </div>
+  </div>
 
-<div class="row contact-social centered">
-	<div class="inner">
-		{% include social.html %}
-	</div>
-</div>
+  <div class="row contact-social centered">
+    <div class="inner">
+      {% include social.html %}
+    </div>
+  </div>
 
-<div class="row contact-info centered">
-	<div class="inner">
-		<span>{{ site.phone }}</span>
-		<span>{{ site.email }}</span>
-		<span>KVK: {{ site.kvk }}</span>
-	</div>
-</div>
-<div class="row pletterij">
-	<img src="img/pletterij.jpg" alt="Pletterij" class="cover" />
-</div>
+  <div class="row contact-info centered">
+    <div class="inner">
+      <a href="tel:+31{{ site.phone | replace: ' ', '' | remove_first: '0' }}">{{ site.phone }}</a>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <span>KVK: {{ site.kvk }}</span>
+    </div>
+  </div>
+  <div class="row pletterij">
+    <img src="img/pletterij.jpg" alt="Pletterij" class="cover" />
+  </div>
+</main>

@@ -4,7 +4,8 @@ opdrachtgever: Hogeschool InHolland
 title: Rond InHolland
 date: 2015-05-30 16:22:48
 categories: website, interactief
-excerpt: Online nieuwsbrief publicatieplatform voor Hogeschool InHolland
+search_title: Nieuwsbrieven voor Hogeschool Inholland
+excerpt: Eén publicatieplatform waarmee elke vestiging van Hogeschool Inholland lokaal en landelijk nieuws in één nieuwsbrief combineert.
 featured: false
 url:
 image: 1

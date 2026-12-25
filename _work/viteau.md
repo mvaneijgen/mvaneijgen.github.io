@@ -4,7 +4,8 @@ opdrachtgever: Heldergroen, Viteau
 title: Viteau
 date: 2015-01-30 16:22:48
 categories: website, wordpress
-excerpt: Bedrijfswebsite met CMS voor Viteau waterkoelers
+search_title: WordPress-website voor Viteau waterkoelers
+excerpt: Viteau kreeg een nieuwe huisstijl en een website waarop het team zelf de informatie over waterkoelers beheert.
 featured: false
 website: //viteau.nl
 image: 4
@@ -12,6 +13,7 @@ published: true
 vimeo: 147093537
 order: 1000
 ---
-Viteau is een organisatie de is ontsprongen vanuit een waterbron in het Drentse Hunzedal en waterkoelers levert aan werkend Nederland. In opdracht van Viteau heeft Heldergroen een gehele nieuwe huisstijl en positionering ontwikkeld. Hierbij hoorde ook een nieuwe website.
 
-Wij ontwikkelden de nieuwe website voor Viteau, volledig geoptimaliseerd voor SEO en ingericht zodat de opdrachtgever de website volledig kan beheren en monitoren in een Wordpress backend omgeving.
+Viteau levert waterkoelers aan bedrijven in Nederland. Voor de nieuwe positionering en huisstijl werkte Viteau samen met [Heldergroen](/work/heldergroen/). Wij vertaalden het ontwerp naar een website in WordPress.
+
+De site moest vindbaar zijn voor mensen die een waterkoeler zoeken. Voor Viteau zelf was ook de achterkant belangrijk. Via WordPress kan het team de inhoud van de website aanpassen en het gebruik ervan volgen.

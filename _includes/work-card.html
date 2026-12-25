@@ -3,7 +3,7 @@
 <a class="thumb" href="{% if post.related %}/work/{{ post.id }}/{% else %}{{ post.url | escape }}{% endif %}">
   <img class="work-art" src="/img/work/{{ slug }}-thumb.jpg" alt="" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
   <img class="logo" src="/img/work/{{ slug }}-logo.png" alt="{{ post.title | escape }}" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
-  {% if post.related %}<span class="caption">{{ post.excerpt | escape }}</span>{% endif %}
+  {% if post.excerpt %}<span class="caption">{{ post.excerpt | escape }}</span>{% endif %}
 </a>
 {% if include.show_launch and post.related %}
   <a class="tool-launch" href="{{ post.url | escape }}" aria-label="Open tool – {{ post.title | escape }}">Open tool <span aria-hidden="true">↗</span></a>

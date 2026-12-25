@@ -2,25 +2,34 @@
 layout: default
 ---
 
-<div class="row title">
-	<div class="inner flex">
-		<h1><a href="#me">{{ site.name }}</a> {{ site.tagline }}</h1>
-	</div>
-	{% include line.svg %}
-</div>
-<div class="row work">
-	{% assign published = site.data.tools | concat: site.work | sort: "date" | reverse %}
-	{% for post in published limit: 6 %}
-  {% include work-card.html show_launch=true %}
-  {% endfor %}
-</div>
-<a class="work-link" href="/work/">Alle webtools en ontwerpprojecten</a>
-<div class="row me" id="me" style="background-image: url(img/cover-line.svg);">
-	<img src="img/team/{{ site.name | slugify }}.jpg" alt="" class="clip"/>
-</div>
-<div class="row about min-margin">
-	<div class="inner">
-		<h2>{{ site.name }}</h2>
-		{{ site.about }}
-	</div>
-</div>
+<main>
+  <div class="row title">
+    <div class="inner flex">
+      <div>
+        <h1><a href="#me">{{ site.name }}</a> {{ site.tagline }}</h1>
+        <nav aria-label="Ontdek mijn werk">
+          <a href="/work/">Webtools en ontwerp</a>
+          <a href="/blog/">GSAP-tutorials en andere projecten</a>
+        </nav>
+      </div>
+    </div>
+    {% include line.svg %}
+  </div>
+  <div class="row work">
+    {% assign published = site.data.tools | concat: site.work | sort: "date" | reverse %}
+    {% for post in published limit: 6 %}
+      {% include work-card.html show_launch=true %}
+    {% endfor %}
+  </div>
+  <a class="work-link" href="/work/">Alle webtools en ontwerpprojecten</a>
+  <div class="row me" id="me" style="background-image: url(img/cover-line.svg);">
+    <img src="img/team/{{ site.name | slugify }}.jpg" alt="" class="clip"/>
+  </div>
+  <div class="row about min-margin">
+    <div class="inner">
+      <h2>{{ site.name }}</h2>
+      {{ site.about }}
+      <a href="/about/">Meer over mijn werk bij Studio Alloy</a>
+    </div>
+  </div>
+</main>

@@ -23,6 +23,7 @@ class Page(HTMLParser):
         self.h1 = self.grids = 0
         self.cards, self.launches, self.tiles = [], [], []
         self.footer_projects = []
+        self.hire_links = []
         self.screen = None
         self.story = False
         self.paragraphs = 0
@@ -49,6 +50,8 @@ class Page(HTMLParser):
         elif name == 'img' and a.get('fetchpriority') == 'high' and a.get('src', '').startswith('/img/work/'):
             self.screen = a
         elif name == 'a':
+            if 'for-hire' in a.get('class', '').split():
+                self.hire_links.append(a.get('href'))
             if 'footer-project' in a.get('class', '').split():
                 self.footer_projects.append(urljoin(SITE, a['href']))
             if 'tool-launch' in a.get('class', '').split():
@@ -93,6 +96,26 @@ def asset(url, folder, relative, mime):
     data, status = result.rsplit(b'\n', 1)
     assert status.decode().split(';')[0] in ['200 ' + kind for kind in mime.split('|')], (url, status)
     return data
+
+
+def check_portfolio_pages(folder):
+    """Include older landing pages and error pages that sit outside the sitemap."""
+    titles, descriptions = set(), set()
+    files = list(folder.rglob('*.html'))
+    for file in files:
+        page = Page(file.read_bytes())
+        assert page.hire_links == ['https://at-alloy.nl/'] * 2, f'Check For hire links on {file}'
+        tags = page.tags
+        if 'noindex' in tags['robots']:
+            continue
+        url = SITE + file.relative_to(folder).as_posix().removesuffix('index.html')
+        assert tags['canonical'] == tags['og:url'] == url, file
+        assert page.h1 == 1, file
+        assert tags['title'] and tags['title'] not in titles, file
+        assert tags['description'] and tags['description'] not in descriptions, file
+        titles.add(tags['title'])
+        descriptions.add(tags['description'])
+    print(len(files), 'portfolio pages checked for hiring links and search metadata')
 
 
 def check_page(url, folder, file):
@@ -200,6 +223,8 @@ if __name__ == '__main__':
         str(ROOT / '_data/tools.yml')]))
     tools = {t['id']: t for t in catalog}
     assert len(tools) == len(catalog) == len({t['url'] for t in catalog})
+    if args.site:
+        check_portfolio_pages(args.site)
     if args.live or args.site:
         work = check_page(WORK, args.site, 'work/index.html')
         home = check_page(SITE, args.site, 'index.html')
